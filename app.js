@@ -38,6 +38,17 @@ $('#xp').onclick = () => $('#achD').showModal();
 $('#achClose').onclick = () => $('#achD').close();
 
 /* ---------- hero: typed roles, mode, counters ---------- */
+const roles = ['Full-Stack .NET Engineer', 'Team Lead @ Glidesk UK', 'AI Automation Engineer', 'Web + App Team Lead', 'Top 1% Topmate Mentor'];
+const modes = ['"shipping"', '"leading"', '"automating"', '"reviewing"', '"mentoring"'];
+let ri = 0;
+if (!RM && $('#role')) {
+  const el = $('#role'); let txt = roles[0], i = txt.length, del = true;
+  const tick = () => {
+    if (del) { i--; el.textContent = txt.slice(0, i); if (i <= 0) { del = false; ri = (ri + 1) % roles.length; txt = roles[ri]; $('#mode').textContent = modes[ri]; } setTimeout(tick, 35); }
+    else { i++; el.textContent = txt.slice(0, i); if (i >= txt.length) { del = true; setTimeout(tick, 2200); } else setTimeout(tick, 60); }
+  };
+  setTimeout(tick, 2200);
+}
 const counters = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; const b = e.target, n = +b.dataset.count; counters.unobserve(b);
   if (RM) { b.textContent = n + (n == 3 ? '+' : ''); return; }
@@ -58,7 +69,7 @@ $$('[data-sec]').forEach(s => secObs.observe(s));
 
 
 /* ---------- scroll effects: hero zoom, word highlight ---------- */
-const zoom = $('#zoom'), zimg = $('#zimg'), nav = $('header.nav');
+const zoom = null, zimg = null, nav = $('header.nav');
 const words = $('#words');
 if (words) words.innerHTML = words.textContent.trim().split(/\s+/).map(w => `<span>${esc(w)}</span> `).join('');
 const wspans = words ? [...words.querySelectorAll('span')] : [];

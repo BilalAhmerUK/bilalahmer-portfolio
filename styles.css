@@ -682,3 +682,19 @@ body.inworld .totop{opacity:0;pointer-events:none}
 @media(max-width:1280px){.nav ul a[href="#world"],.nav ul a[href="#lab"]{display:none}.lname small{display:none}}
 @media(max-width:1100px){.nav ul{display:none}.kbtn{margin-left:auto}}
 .kbtn kbd{white-space:nowrap}.kbtn{flex:none}
+
+/* classic hero restored */
+.hero{padding:clamp(56px,8vw,110px) 0 40px}
+.hero h1{font:800 clamp(56px,8.4vw,112px)/.95 var(--disp);letter-spacing:-.055em;margin:0 0 18px;padding-bottom:.04em}
+.hero .lead strong{color:var(--ink)}
+.hero .badge{background:rgba(255,255,255,.03)}
+.hero .badge .dot{background:#30d158;box-shadow:0 0 10px #30d158}
+.hero .stats{margin-top:clamp(56px,7vw,90px)}
+.hero .stats b em{font-style:normal;color:#ff6a3d}
+.hero .row{margin-top:26px}
+.hero .stats b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-size:clamp(36px,4vw,52px)}
+.hero .stats b.sm{font-size:clamp(26px,2.6vw,36px);line-height:1.45;white-space:nowrap}
+.hero .stats b em{color:#ff6a3d}
+.hero .btn.pri{background:linear-gradient(135deg,#ff7a45,#ff4f6d);color:#fff;box-shadow:0 10px 30px -10px rgba(255,90,80,.6)}
+.hero .btn.pri:hover{filter:brightness(1.08)}
+.hero .roles{color:#7cc4ff}
