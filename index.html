@@ -44,13 +44,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="preload" as="image" href="assets/bilal-ahmer-baku.webp">
 <link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Bilal Ahmer, home"><b>BA</b>bilal.ahmer</a>
-    <nav aria-label="Sections"><ul><li><a href="#about">About</a></li><li><a href="#sayabidevs">SayabiDevs</a></li><li><a href="#lab">Products</a></li><li><a href="#work">Work</a></li><li><a href="#mentoring">Mentoring</a></li><li><a href="#fame">Hall of Fame</a></li><li><a href="#travel">Travel</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <nav aria-label="Sections"><ul><li><a href="#world">The City</a></li><li><a href="#about">About</a></li><li><a href="#sayabidevs">SayabiDevs</a></li><li><a href="#lab">Products</a></li><li><a href="#work">Work</a></li><li><a href="#mentoring">Mentoring</a></li><li><a href="#fame">Hall of Fame</a></li><li><a href="#travel">Travel</a></li><li><a href="#play">Play</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     <button class="kbtn" id="openPal" aria-label="Open command palette"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>Ctrl K</kbd></button>
   </div>
 </header>
@@ -64,7 +65,7 @@
     <p class="lead c">I design and ship enterprise systems in C# and .NET, lead a ten-person engineering team at Glidesk UK, and build AI agents, automations and SaaS through <strong>SayabiDevs</strong>.</p>
     <div class="row c">
       <a class="btn pri" href="#contact">Start a project</a>
-      <a class="btn" href="#sayabidevs">Explore SayabiDevs</a>
+      <a class="btn" href="#world" id="heroTrailer">▶ Watch the trailer</a>
       <a class="btn ghost" href="assets/Bilal_Ahmer_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
     </div>
   </div>
@@ -88,6 +89,37 @@
 
 <section class="statement" aria-label="In short">
   <div class="wrap"><p class="words" id="words">I build software that businesses run on. I led the ADGM platform from first commit to five live sites, I lead a team of ten for Glidesk in the UK, and Topmate put my face on Times Square, twice. Now I'm building SayabiDevs.</p></div>
+</section>
+
+<section id="world" class="world city" aria-label="Interactive 3D neon city: drive through Bilal Ahmer's story">
+  <div class="cstick">
+    <canvas id="wcv" aria-hidden="true"></canvas>
+    <div class="intro" id="intro">
+      <div class="ibox">
+        <p class="iover">Tonight, you drive through the city of</p>
+        <p class="iname" aria-hidden="true"><span>B</span><span>i</span><span>l</span><span>a</span><span>l</span><span>&nbsp;</span><span>A</span><span>h</span><span>m</span><span>e</span><span>r</span></p>
+        <p class="isub">A 60-second trailer, 8 landmarks, one rocket launch</p>
+        <div class="row" style="justify-content:center;gap:12px"><button class="btn pri big" id="playTrailer">▶ Play the trailer</button><button class="btn big2" id="enter">Enter the city</button></div>
+        <button class="ilink" id="skip">or skip to the classic site ↓</button>
+        <p class="inote">Scroll to drive forward · collect the green XP crystals · sound on</p>
+      </div>
+    </div>
+    <div class="trailer" id="trailer" hidden aria-live="polite">
+      <div class="tbg" id="tbg"></div>
+      <div class="tbar top"></div><div class="tbar bot"></div>
+      <div class="ttxt"><img class="tlogo" id="tlogo" alt="" hidden><p class="tkick" id="tkick"></p><p class="ttitle" id="ttitle"></p></div>
+      <p class="tsub" id="tsub"></p>
+      <button class="tskip" id="tskip">Skip trailer →</button>
+    </div>
+    <div class="hud" id="hud" hidden>
+      <div class="htop"><span class="hlv">LV <b id="hlv">1</b></span><span class="hxb"><i id="hbar"></i></span><span class="mono"><b id="hxp">0</b> XP</span><button class="hbtn" id="snd">Sound on</button><button class="hbtn" id="vox">Voice on</button></div>
+      <nav class="chap" id="chap" aria-label="Chapters"></nav>
+      <div class="hhint">Scroll to drive ↓</div>
+      <button class="hexit" id="hexit">Skip the ride ↓</button>
+    </div>
+    <article class="ccard" id="ccard" aria-live="polite"></article>
+    <div class="levelup" id="levelup" aria-hidden="true"></div>
+  </div>
 </section>
 
 <div class="marquee" aria-label="Recognition"><div>
@@ -331,6 +363,25 @@
 
 
 
+<section id="play" data-sec>
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">play</span><h2>Take a break. Break something.</h2><p class="lead">A real terminal and a bug-squashing game. There are secrets hidden around the site too: your progress shows bottom-left.</p></div>
+    <div class="play">
+      <div class="term" id="term">
+        <div class="bar"><i></i><i></i><i></i><span>guest@bilal: ~</span></div>
+        <div class="out" id="tout" aria-live="polite"></div>
+        <form id="tform"><span>guest@bilal:~$</span><input id="tin" aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help"></form>
+      </div>
+      <div class="card game">
+        <h3>Bug Squash</h3>
+        <div class="hud"><span>score <b id="score">0</b></span><span>best <b id="best">0</b></span><span><b id="time">20</b>s</span></div>
+        <div class="arena" id="arena"><div class="msgc" id="amsg">Ship happens. Squash as many bugs as you can in 20 seconds. Watch out for the gold ones.</div></div>
+        <button class="btn pri" id="gstart">Start round</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact" data-sec>
   <div class="wrap contact">
     <div class="reveal">
@@ -357,12 +408,16 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Bilal Ahmer · Karachi, Pakistan · Founder of SayabiDevs</span><span>Designed and built by hand. Press <kbd>Ctrl K</kbd> to jump anywhere.</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Bilal Ahmer · Karachi, Pakistan · Founder of SayabiDevs</span><span>Designed and built by hand. Press <kbd>Ctrl K</kbd>, or try the Konami code.</span></div></footer>
 
+<button class="xp" id="xp" aria-label="Show secrets found"><span class="lv" id="lv">1</span><span class="xb"><i id="xbar"></i></span><span id="xtxt">0/11 secrets</span></button>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<dialog id="achD" aria-label="Secrets"><div class="ach"><h3>Secrets found</h3><p class="note">Explore the site to unlock them all.</p><ul id="achList"></ul><button class="btn sm" id="achClose">Close</button></div></dialog>
 <div class="toast" id="toast" aria-live="polite"></div>
 
 <dialog id="pal" class="pal" aria-label="Command palette"><input id="palIn" placeholder="Type a command or section…" aria-label="Search commands"><ul id="palList"></ul></dialog>
 
 <script src="app.js"></script>
+<script type="module" src="city.js"></script>
 </body>
 </html>
