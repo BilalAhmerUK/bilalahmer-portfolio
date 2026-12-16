@@ -646,3 +646,39 @@ body.inworld .totop{opacity:0;pointer-events:none}
 #ktime{font-variant-numeric:tabular-nums}
 .timg{max-height:52vh}
 @media(max-width:760px){.timg{max-height:42vh}}
+
+/* hero photo: no zoom crop, stays sharp */
+.zoom{height:140vh}
+.zimg{width:min(520px,84vw)!important;height:min(520px,84vw)!important;border-radius:32px!important;transform:scale(calc(.88 + .12 * var(--p)));transition:transform .1s linear;box-shadow:0 60px 140px -50px rgba(255,79,109,.45)}
+.zimg img{transform:none!important;object-position:50% 40%}
+.zimg::after{opacity:calc(.25 + .6 * var(--p))}
+.zcap{font-size:clamp(17px,2vw,24px)!important;gap:14px;bottom:22px;flex-wrap:wrap}
+/* engineer line: never clipped */
+.ahero h1 .ln{padding:0 .06em .08em;overflow:visible}
+.ahero h1 .ln.grad{font-size:.58em;line-height:1.1;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media(max-width:560px){.ahero h1{font-size:clamp(44px,13vw,64px)}.ahero h1 .ln.grad{font-size:.62em}}
+.stats b em{font-style:normal;font-weight:500;opacity:.8}
+/* recommendations */
+.faces{display:flex;justify-content:center;align-items:center;margin:28px 0 26px}
+.faces img{width:44px;height:44px!important;border-radius:50%;border:2px solid #000;margin-left:-10px;object-fit:cover}
+.faces img:first-child{margin-left:0}
+.faces span{margin-left:8px;font-weight:600;color:var(--mute);font-size:14px}
+.recgrid{columns:3 320px;column-gap:16px;margin-top:56px}
+.rec{break-inside:avoid;margin:0 0 16px;padding:26px;border-radius:28px;background:#0d0d10;border:1px solid var(--line);position:relative}
+.rec.feat{background:linear-gradient(160deg,rgba(255,138,76,.10),rgba(169,112,255,.06) 60%,#0d0d10);border-color:rgba(255,138,76,.22)}
+.rec blockquote{margin:0 0 20px;font-size:15.5px;line-height:1.6;color:#d8d8dd}
+.rec.feat blockquote{font-size:17px;color:var(--ink)}
+.rec figcaption{display:flex;gap:12px;align-items:center}
+.rec figcaption img{width:48px;height:48px!important;border-radius:50%;object-fit:cover;flex:none}
+.rec figcaption span{display:flex;flex-direction:column;line-height:1.3}
+.rec figcaption b{font-size:15px}
+.rec figcaption small{font-size:12.5px;color:var(--mute)}
+.rec figcaption em{font-style:normal;font-size:12px;color:var(--dim)}
+
+/* nav fit */
+.nav ul a{white-space:nowrap}
+.lname{white-space:nowrap}
+@media(max-width:1440px){.nav ul a[href="#travel"],.nav ul a[href="#play"]{display:none}}
+@media(max-width:1280px){.nav ul a[href="#world"],.nav ul a[href="#lab"]{display:none}.lname small{display:none}}
+@media(max-width:1100px){.nav ul{display:none}.kbtn{margin-left:auto}}
+.kbtn kbd{white-space:nowrap}.kbtn{flex:none}

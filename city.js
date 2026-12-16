@@ -18,7 +18,7 @@ const CH = [
   { id: 'intern', n: 'The Intern', place: 'JPMorgan Chase', yr: '2023', s: 'First taste of Wall Street: built an interface on a live stock price feed and visual displays for traders.', side: 1 },
   { id: 'architect', n: 'The Architect', place: 'ADGM, Abu Dhabi', yr: '2023 – 2025', s: 'Built the ADGM website and five subsites from scratch, hundreds of reusable components, then led the Sitecore to Optimizely migration.', side: -1 },
   { id: 'voice', n: 'The Voice', place: 'Stages across Pakistan', yr: '2023 – 2026', s: 'GDSC Punjab University, NED AI Club, Tech Titans, HHS AI Spark: talks on AI, careers and shipping real products.', side: 1 },
-  { id: 'leader', n: 'The Team Lead', place: 'Glidesk UK', yr: '2025 – now', s: 'Today: Team Lead at Glidesk UK, leading ten engineers across UI, backend and QA on the HR, payroll, finance and facial-recognition attendance platform.', side: -1 },
+  { id: 'leader', n: 'The Team Lead', place: 'Glidesk UK', yr: '2025 – now', s: 'Today: Team Lead at Glidesk UK, leading the frontend and backend engineers of the web and app teams on the HR, payroll, finance and facial-recognition attendance platform.', side: -1 },
   { id: 'legend', n: 'The Legend', place: 'Times Square, New York', yr: 'Twice', s: 'The only Pakistani, and the youngest mentor, featured twice by Topmate on a Times Square billboard. Top 1% mentor worldwide.', side: 0 },
   { id: 'traveller', n: 'The Traveller', place: 'Baku, Azerbaijan', yr: 'Side quest', s: 'The Flame Towers burn every night over the Caspian. New cities reset how I think about problems.', side: 1 },
   { id: 'founder', n: 'After Hours', place: 'SayabiDevs launch pad', yr: '2027', s: 'After hours, my own ideas take off at SayabiDevs, my independent studio: small AI tools like MeetingMind, then SocietyOS, ServeOS and RentOS. Want a seat on the rocket?', side: 0, boss: 1 },
@@ -205,7 +205,7 @@ const lathe = (pts, mat) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, 
   anim.push(t => { hand.rotation.z = -t * 1.2; });
   const s = neon('GLIDESK UK · TEAM LEAD', '#ff6a3d', 16); s.position.set(0, 52, 0); g.add(s);
   at(c, g, -22, 0, -8).rotation.y = .3;
-  at(c, neon('10 ENGINEERS · 1 TEAM', '#ffb38a', 14), -11, 5, 6).rotation.y = .7;
+  at(c, neon('WEB + APP TEAMS', '#ffb38a', 14), -11, 5, 6).rotation.y = .7;
 }
 // 6 Times Square canyon
 {
@@ -299,7 +299,7 @@ const TR = [
   { img: 'assets/trailer/t-tsq.webp', k: 'Times Square · New York', t: 'Then his face lit up Times Square. Twice.', v: 'And then… his face lit up Times Square. Twice. The only Pakistani, and the youngest mentor, Topmate has featured there.' },
   { img: 'assets/trailer/t-badge.webp', k: 'Topmate', t: 'Top 1% of mentors worldwide.', v: 'One hundred and fifty sessions later, he is in the top one percent of mentors in the world.' },
   { img: 'assets/trailer/t-baku.webp', k: 'Baku', t: 'He chases new horizons.', v: 'He chases new horizons.' },
-  { img: 'assets/img/glidesk-logo.webp', k: 'Glidesk UK · Today', t: 'Today, he leads the team at Glidesk.', v: 'Today, he is Team Lead at Glidesk in the United Kingdom, leading ten engineers who build the platform companies use to run their people.', logo: 1 },
+  { img: 'assets/img/glidesk-logo.webp', k: 'Glidesk UK · Today', t: 'Today, he leads the team at Glidesk.', v: 'Today, he is Team Lead at Glidesk in the United Kingdom, leading the web and app teams, frontend and backend, that build the platform companies use to run their people.', logo: 1 },
   { img: 'assets/img/sayabidevs-logo.webp', k: 'After hours', t: 'And after hours, he builds his own ideas.', v: 'And after hours… he builds his own ideas, under his own studio, SayabiDevs.', logo: 1 },
   { k: 'The story continues', t: 'BILAL AHMER', v: 'Bilal Ahmer. The story is still being written.', big: 1 },
 ];
@@ -357,7 +357,7 @@ function loop(now) {
   const targetZ = stops[seg] + (stops[seg + 1] - stops[seg]) * f;
   camZ += (targetZ - camZ) * Math.min(1, dt * 4); speed = speed * .9 + Math.abs(camZ - prevZ) / Math.max(dt, .001) * .1; prevZ = camZ;
   const near = CH.findIndex(c => Math.abs(camZ - (c.z + 26)) < 7);
-  showCard(entered ? near : -1);
+  { const hr = host.getBoundingClientRect(); const inView = hr.top < innerHeight * .5 && hr.bottom > innerHeight * .5; showCard(entered && inView ? near : -1); }
   const lc = near >= 0 ? CH[near] : null;
   if (drop > 0) drop = Math.max(0, drop - dt * (RM ? 3 : .45));
   const dE = drop * drop * (3 - 2 * drop);

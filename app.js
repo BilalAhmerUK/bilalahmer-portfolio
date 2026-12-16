@@ -206,7 +206,7 @@ const JOKES = ['Why do C# devs wear glasses? Because they can\'t C sharp.', 'The
 const FORT = ['You will merge on the first try today.', 'A stored procedure you wrote years ago will finally make sense.', 'The bug is in the code you are sure is fine.', 'Ship small, ship often.', 'A client will say "quick change". It will not be quick.'];
 const C = {
   help: () => pr('commands:\n  about       who is this guy\n  skills      the stack\n  sayabidevs  the studio\n  services    what you can hire\n  products    the 2027 lineup\n  projects    past work\n  travel      where I have been\n  contact     reach me\n  resume      open the PDF\n  joke | fortune | coffee | whoami | date\n  matrix      toggle the rain\n  game        play Bug Squash\n  clear       wipe the screen\n…and a few hidden ones.', 'h'),
-  about: () => pr('Bilal Ahmer. Full-stack .NET engineer, Team Lead at Glidesk UK (10 engineers). Builds his own products after hours at SayabiDevs. Karachi, Pakistan. Top 1% mentor on Topmate.'),
+  about: () => pr('Bilal Ahmer. Full-stack .NET engineer, Team Lead at Glidesk UK, leading the web and app teams. Builds his own products after hours at SayabiDevs. Karachi, Pakistan. Top 1% mentor on Topmate.'),
   topmate: () => { pr('Top 1% mentor · 153 sessions · 5/5 from 49 ratings. Opening topmate.io/bilalahmer…', 'c'); window.open('https://topmate.io/bilalahmer', '_blank'); },
   fame: () => { pr('47 certificates, stages and badges. Walking you to the wall…'); go('#fame'); },
   fly: () => { pr('Starting the engine. 🚗'); go('#world'); setTimeout(() => $('#enter')?.click(), 600); },
@@ -302,7 +302,7 @@ const go = h => { $(h)?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 const ACTIONS = [
   ['Go to About', 'section', () => go('#about')], ['Go to SayabiDevs services', 'section', () => go('#sayabidevs')], ['Try the live demos', 'section', () => go('#demos')],
   ['See the 2027 product roadmap', 'section', () => go('#road')], ['Go to Projects and stack', 'section', () => go('#work')], ['Go to Recognition', 'section', () => go('#achievements')],
-  ['Drive through the 3D city', 'play', () => { go('#world'); setTimeout(() => $('#enter')?.click(), 600); }], ['Open the Hall of Fame', 'section', () => go('#fame')], ['Book a Topmate session', 'link', () => window.open('https://topmate.io/bilalahmer', '_blank')], ['Go to Travel photos', 'section', () => go('#travel')], ['Open the terminal', 'play', () => { go('#play'); setTimeout(() => tin.focus({ preventScroll: true }), 500); }], ['Play Bug Squash', 'play', () => { go('#play'); $('#gstart').click(); }],
+  ['Drive through the 3D city', 'play', () => { go('#world'); setTimeout(() => $('#enter')?.click(), 600); }], ['Read recommendations', 'section', () => go('#recs')], ['Open the Hall of Fame', 'section', () => go('#fame')], ['Book a Topmate session', 'link', () => window.open('https://topmate.io/bilalahmer', '_blank')], ['Go to Travel photos', 'section', () => go('#travel')], ['Open the terminal', 'play', () => { go('#play'); setTimeout(() => tin.focus({ preventScroll: true }), 500); }], ['Play Bug Squash', 'play', () => { go('#play'); $('#gstart').click(); }],
   ['Toggle matrix rain', 'fun', () => toggleMatrix()], ['Throw confetti', 'fun', () => confetti()], ['Show my secrets', 'fun', () => $('#achD').showModal()],
   ['Copy email address', 'contact', () => copyMail()], ['Start a project', 'contact', () => go('#contact')], ['Open resume PDF', 'contact', () => window.open('assets/Bilal_Ahmer_Resume.pdf', '_blank')],
   ['Open LinkedIn', 'link', () => window.open('https://www.linkedin.com/in/bilalahmer/', '_blank')], ['Open GitHub', 'link', () => window.open('https://github.com/BilalAhmerCS', '_blank')],
@@ -354,9 +354,6 @@ new IntersectionObserver(es => document.body.classList.toggle('inworld', es[0].i
   const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; sp.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; tt.classList.toggle('show', scrollY > innerHeight * 1.5); };
   addEventListener('scroll', upd, { passive: true }); upd();
   tt.onclick = () => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
-  const kt = $('#ktime');
-  const clock = () => { try { const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }).format(new Date()); kt.textContent = `Karachi ${t}`; } catch {} };
-  clock(); setInterval(clock, 20000);
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     $$('.card,.svc,.tool,.plaques div,.clinks a,.clinks button').forEach(el => { el.classList.add('spot'); el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--sx', e.clientX - r.left + 'px'); el.style.setProperty('--sy', e.clientY - r.top + 'px'); }); });
     if (!RM) $$('.btn').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; }); b.addEventListener('pointerleave', () => b.style.transform = ''); });
