@@ -7,49 +7,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const EMAIL = 'bilalahmer.cs@gmail.com';
 $('#yr').textContent = new Date().getFullYear();
 
-/* ---------- secrets / XP ---------- */
-const SECRETS = [
-  ['explorer', 'Explorer', 'Scrolled through every section'],
-  ['palette', 'Power user', 'Opened the command palette'],
-  ['hacker', 'Terminal hacker', 'Ran 5 terminal commands'],
-  ['sudo', 'Nice try', 'Tried sudo in the terminal'],
-  ['squash', 'Exterminator', 'Scored 15+ in Bug Squash'],
-  ['agent', 'Talked to the bot', 'Chatted with the AI support agent'],
-  ['crm', 'Closer', 'Moved a lead to Won'],
-  ['flow', 'Automator', 'Ran the workflow demo'],
-  ['globe', 'Globetrotter', 'Asked where to travel next'],
-  ['quests', 'Liftoff', 'Drove through all 8 chapters and launched the rocket'],
-  ['fame', 'Museum visitor', 'Inspected 5 items on the wall of fame'],
-  ['konami', 'Old school', 'Entered the Konami code'],
-];
-let got = new Set(store.get('ba-secrets', []));
+const unlock = () => {}, confetti = () => {};
 const toast = (t, b) => { const d = document.createElement('div'); d.innerHTML = `<b>${esc(t)}</b>${esc(b)}`; $('#toast').append(d); setTimeout(() => d.remove(), 3800); };
-const drawXP = () => {
-  const n = got.size; $('#xtxt').textContent = `${n}/${SECRETS.length} secrets`;
-  $('#xbar').style.width = (n / SECRETS.length * 100) + '%'; $('#lv').textContent = 1 + Math.floor(n / 3);
-  $('#achList').innerHTML = SECRETS.map(([k, t, d]) => `<li class="${got.has(k) ? 'got' : ''}"><i>${got.has(k) ? '✓' : '?'}</i><span><b>${got.has(k) ? t : 'Locked'}</b><br><span class="note">${got.has(k) ? d : 'Keep exploring'}</span></span></li>`).join('');
-};
-const unlock = k => {
-  if (got.has(k)) return; got.add(k); store.set('ba-secrets', [...got]); drawXP();
-  const s = SECRETS.find(x => x[0] == k); toast(`Secret unlocked +100 XP`, `${s[1]}: ${s[2]}`);
-  if (got.size == SECRETS.length) { confetti(); toast('All secrets found', 'You clearly read portfolios properly. Say hi, I owe you a coffee.'); }
-};
-drawXP();
-$('#xp').onclick = () => $('#achD').showModal();
-$('#achClose').onclick = () => $('#achD').close();
 
-/* ---------- hero: typed roles, mode, counters ---------- */
-const roles = ['Full-Stack .NET Engineer', 'Team Lead @ Glidesk UK', 'Founder, SayabiDevs', 'AI Automation Engineer', 'Top 0.1% Topmate Mentor'];
-const modes = ['"shipping"', '"debugging"', '"leading"', '"automating"', '"travelling"'];
-let ri = 0;
-if (!RM) {
-  const el = $('#role'); let txt = roles[0], i = txt.length, del = true;
-  const tick = () => {
-    if (del) { i--; el.textContent = txt.slice(0, i); if (i <= 0) { del = false; ri = (ri + 1) % roles.length; txt = roles[ri]; $('#mode').textContent = modes[ri]; } setTimeout(tick, 35); }
-    else { i++; el.textContent = txt.slice(0, i); if (i >= txt.length) { del = true; setTimeout(tick, 2200); } else setTimeout(tick, 60); }
-  };
-  setTimeout(tick, 2200);
-}
+/* ---------- counters ---------- */
 const counters = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; const b = e.target, n = +b.dataset.count; counters.unobserve(b);
   if (RM) { b.textContent = n + (n == 3 ? '+' : ''); return; }
@@ -57,17 +18,31 @@ const counters = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .6 });
 $$('[data-count]').forEach(b => counters.observe(b));
 
-/* ---------- reveal, nav highlight, explorer ---------- */
+/* ---------- reveal, nav ---------- */
 const rev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } }), { threshold: .12 });
 $$('.reveal').forEach(el => rev.observe(el));
-const seen = new Set();
 const secObs = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return; const id = e.target.id; seen.add(id);
+  if (!e.isIntersecting) return; const id = e.target.id;
   $$('.nav ul a').forEach(a => a.classList.toggle('on', a.getAttribute('href') == '#' + id));
-  if (seen.size == $$('[data-sec]').length) unlock('explorer');
 }), { rootMargin: '-40% 0px -55% 0px' });
 $$('[data-sec]').forEach(s => secObs.observe(s));
-addEventListener('pointermove', e => { document.body.style.setProperty('--mx', e.clientX + 'px'); document.body.style.setProperty('--my', e.clientY + 'px'); }, { passive: true });
+
+/* ---------- scroll effects: hero zoom, word highlight ---------- */
+const zoom = $('#zoom'), zimg = $('#zimg'), nav = $('header.nav');
+const words = $('#words');
+if (words) words.innerHTML = words.textContent.trim().split(/\s+/).map(w => `<span>${esc(w)}</span> `).join('');
+const wspans = words ? [...words.querySelectorAll('span')] : [];
+let ticking = false;
+const onScroll = () => {
+  ticking = false; const vh = innerHeight;
+  nav.classList.toggle('scrolled', scrollY > 10);
+  if (RM) return;
+  if (zoom) { const r = zoom.getBoundingClientRect(), span = r.height - vh; const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span * .8))); zimg.style.setProperty('--p', p.toFixed(4)); }
+  if (words) { const r = words.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35))); const n = Math.round(p * wspans.length); wspans.forEach((s, i) => s.classList.toggle('on', i < n)); }
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', onScroll); onScroll();
+if (RM) wspans.forEach(s => s.classList.add('on'));
 
 /* ---------- demo tabs ---------- */
 const tabs = $$('.tabs [role=tab]');
@@ -191,143 +166,23 @@ lb.onclick = e => { if (e.target == lb) lb.close(); };
 lb.onkeydown = e => { if (e.key == 'ArrowRight') move(1); if (e.key == 'ArrowLeft') move(-1); };
 }
 
-/* ---------- travel: draggable photo pile ---------- */
-{
-const pile = $('#pile'); let z = 10;
-$$('.pol').forEach(p => {
-  p.onpointerdown = e => {
-    e.preventDefault(); p.setPointerCapture(e.pointerId); p.style.zIndex = ++z;
-    const pr = pile.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, ox = p.offsetLeft, oy = p.offsetTop;
-    p.onpointermove = m => { p.style.left = Math.max(-40, Math.min(pr.width - p.offsetWidth + 40, ox + m.clientX - sx)) + 'px'; p.style.top = Math.max(-20, Math.min(pr.height - p.offsetHeight + 20, oy + m.clientY - sy)) + 'px'; };
-    p.onpointerup = () => { p.onpointermove = null; };
-  };
-});
-$('#shuffle').onclick = () => $$('.pol').forEach(p => { p.style.left = Math.random() * 45 + '%'; p.style.top = Math.random() * 18 + '%'; p.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg'); p.style.zIndex = ++z; });
-}
-const NEXT = ['Istanbul, Türkiye', 'Tbilisi, Georgia', 'Hunza Valley, Pakistan', 'Kyoto, Japan', 'Cappadocia, Türkiye', 'Almaty, Kazakhstan', 'Edinburgh, Scotland', 'Bali, Indonesia', 'Skardu, Pakistan', 'Reykjavík, Iceland', 'Tashkent, Uzbekistan', 'Lisbon, Portugal'];
-$('#spin').onclick = () => {
-  const out = $('#spinOut'); let n = 0; unlock('globe');
-  const roll = () => { out.textContent = '🌍 ' + NEXT[Math.floor(Math.random() * NEXT.length)]; if (++n < 14 && !RM) setTimeout(roll, 50 + n * 12); else out.textContent += ". Been there? Tell me what I shouldn't miss."; };
-  roll();
-};
-
-/* ---------- terminal ---------- */
-const tout = $('#tout'), tin = $('#tin');
-const pr = (t, c = '') => { const d = document.createElement('div'); if (c) d.className = c; d.textContent = t; tout.append(d); tout.scrollTop = tout.scrollHeight; };
-const hist = []; let hi = 0, cmds = 0;
-const JOKES = ['Why do C# devs wear glasses? Because they can\'t C sharp.', 'There are 10 kinds of people: those who understand binary and those who don\'t.', 'A SQL query walks into a bar, walks up to two tables and asks: "Can I JOIN you?"', '"It works on my machine." Then we\'ll ship your machine.', 'I told my team a UDP joke. I don\'t know if they got it.', 'Debugging: being the detective in a crime movie where you are also the murderer.'];
-const FORT = ['You will merge on the first try today.', 'A stored procedure you wrote years ago will finally make sense.', 'The bug is in the code you are sure is fine.', 'Ship small, ship often.', 'A client will say "quick change". It will not be quick.'];
-const C = {
-  help: () => pr('commands:\n  about       who is this guy\n  skills      the stack\n  sayabidevs  the studio\n  services    what you can hire\n  products    the 2027 lineup\n  projects    past work\n  travel      where I have been\n  contact     reach me\n  resume      open the PDF\n  joke | fortune | coffee | whoami | date\n  matrix      toggle the rain\n  game        play Bug Squash\n  clear       wipe the screen\n…and a few hidden ones.', 'h'),
-  about: () => pr('Bilal Ahmer. Full-stack .NET engineer, Team Lead at Glidesk UK (10 engineers), founder of SayabiDevs. Karachi, Pakistan. Top 1% mentor on Topmate.'),
-  topmate: () => { pr('Top 1% mentor · 153 sessions · 5/5 from 49 ratings. Opening topmate.io/bilalahmer…', 'c'); window.open('https://topmate.io/bilalahmer', '_blank'); },
-  fame: () => { pr('47 certificates, stages and badges. Walking you to the wall…'); go('#fame'); },
-  fly: () => { pr('Starting the engine. 🚗'); go('#world'); setTimeout(() => $('#enter')?.click(), 600); },
-  skills: () => pr('C# · .NET · ASP.NET Core · Web Forms · WCF\nSQL Server · PostgreSQL · MongoDB\nReact · TypeScript · Next.js · Tailwind\nAzure · Azure DevOps · AWS Rekognition\nOptimizely (certified) · Sitecore\nClaude · ChatGPT · Gemini · Grok · agents'),
-  sayabidevs: () => pr('SayabiDevs: a studio for AI agents, chatbots, CRM, workflow automation and SaaS. Three tracks: client services, small daily-use tools, and Pakistan-focused SaaS (SocietyOS, ServeOS, RentOS).'),
-  services: () => pr('AI support agent ........ from $150\nAI chatbot + KB .......... from $150\nCRM automation ........... from $200\nWorkflow automation ...... from $150\nCustom CRM ............... from $400\n.NET modernisation ....... from $200\nSaaS development ......... scoped'),
-  products: () => pr('2027: MeetingMind, InvoiceGen, PDFTalk, ReplyPilot, DevKit, SEOQuick, CVPilot, ContentPilot, WebBrief, FormFlow, GuideGen\nSaaS: SocietyOS → ServeOS → RentOS'),
-  projects: () => pr('Glidesk workforce platform · ADGM + 5 subsites (Sitecore → Optimizely) · Nema Holding UAE · Harvest automation tools · Power Apps HR onboarding'),
-  travel: () => { pr('Karachi (home) · Baku · and a pile of photos. Jumping there…'); go('#travel'); },
-  contact: () => pr(`email  ${EMAIL}\nphone  +92 308 1908353\ngithub github.com/BilalAhmerCS\nlinkedin linkedin.com/in/bilalahmer`),
-  resume: () => { pr('opening resume…'); window.open('assets/Bilal_Ahmer_Resume.pdf', '_blank'); },
-  joke: () => pr(JOKES[Math.floor(Math.random() * JOKES.length)]),
-  fortune: () => pr('🔮 ' + FORT[Math.floor(Math.random() * FORT.length)]),
-  coffee: () => pr('    ( (\n     ) )\n  ........\n  |      |]\n  \\      /\n   `----\'\nbrewing… done. Productivity +20%.'),
-  whoami: () => pr('guest. but you could be a client. try: hire'),
-  hire: () => { pr('excellent decision. taking you to the brief form…', 'c'); go('#contact'); },
-  date: () => pr(new Date().toString()),
-  ls: () => pr('about.md  sayabidevs/  projects/  travel/  secrets.txt  resume.pdf'),
-  'cat secrets.txt': () => pr('There are 12 secrets. Hints: palettes, sudo, bugs, bots, closers, flows, globes, and ↑↑↓↓←→←→BA.'),
-  matrix: () => toggleMatrix(),
-  game: () => { go('#play'); $('#gstart').focus(); pr('Bug Squash is ready. Hit Start.'); },
-  dotnet: () => pr('dotnet --version\n9.0.100  (and a soft spot for Web Forms)'),
-  git: () => pr('git push --force\nfatal: not on a Friday.', 'e'),
-  'rm -rf /': () => pr('Permission denied. Nice try though. 😄', 'e'),
-  exit: () => pr('There is no escape. Try "hire" instead.'),
-  clear: () => { tout.textContent = ''; },
-};
-const run = raw => {
-  const v = raw.trim(); if (!v) return; pr('guest@bilal:~$ ' + v, 'c'); hist.push(v); hi = hist.length;
-  const k = v.toLowerCase();
-  if (k.startsWith('sudo')) { pr('guest is not in the sudoers file. This incident will be reported to Bilal. 🚨', 'e'); unlock('sudo'); }
-  else if (C[k]) C[k](); else if (k.startsWith('echo ')) pr(v.slice(5));
-  else pr(`command not found: ${v.split(' ')[0]}. Type "help".`, 'e');
-  if (++cmds >= 5) unlock('hacker');
-};
-pr('Welcome to bilal-sh v2.0. Type "help" to see what this thing can do.', 'h');
-$('#tform').onsubmit = e => { e.preventDefault(); run(tin.value); tin.value = ''; };
-tin.onkeydown = e => {
-  if (e.key == 'ArrowUp' && hi > 0) { hi--; tin.value = hist[hi]; e.preventDefault(); }
-  else if (e.key == 'ArrowDown') { hi = Math.min(hist.length, hi + 1); tin.value = hist[hi] || ''; }
-  else if (e.key == 'Tab') { e.preventDefault(); const m = Object.keys(C).find(c => c.startsWith(tin.value.toLowerCase())); if (m && tin.value) tin.value = m; }
-};
-$('#term').onclick = e => { if (e.target.tagName != 'INPUT') tin.focus({ preventScroll: true }); };
-
-/* ---------- bug squash ---------- */
-const arena = $('#arena'); let score = 0, best = store.get('ba-best', 0), playing = false, timer, spawner;
-$('#best').textContent = best;
-const bugSVG = c => `<svg viewBox="0 0 24 24" fill="${c}"><ellipse cx="12" cy="14" rx="6" ry="7"/><circle cx="12" cy="6" r="3.2"/><path d="M6 10 2 8M6 14H2M6 18l-4 2M18 10l4-2M18 14h4M18 18l4 2M10 3 8 1M14 3l2-2" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-const spawn = () => {
-  if (!playing) return;
-  const gold = Math.random() < .12, b = document.createElement('button');
-  b.className = 'bug'; b.innerHTML = bugSVG(gold ? '#ffd166' : (Math.random() < .5 ? '#ff6a3d' : '#7ee0b0')); b.setAttribute('aria-label', gold ? 'Gold bug, 5 points' : 'Bug');
-  const W = arena.clientWidth - 44, H = arena.clientHeight - 44;
-  b.style.left = Math.random() * W + 'px'; b.style.top = Math.random() * H + 'px'; b.style.transform = `rotate(${Math.random() * 360}deg)`;
-  b.onpointerdown = e => { e.preventDefault(); if (b.classList.contains('dead')) return; b.classList.add('dead'); score += gold ? 5 : 1; $('#score').textContent = score; setTimeout(() => b.remove(), 200); };
-  arena.append(b); setTimeout(() => b.isConnected && b.remove(), gold ? 900 : 1500);
-  spawner = setTimeout(spawn, Math.max(260, 700 - score * 12));
-};
-$('#gstart').onclick = () => {
-  if (playing) return; playing = true; score = 0; $('#score').textContent = 0; $('#amsg').hidden = true; $$('.bug').forEach(b => b.remove());
-  let t = 20; $('#time').textContent = t; $('#gstart').disabled = true; spawn();
-  timer = setInterval(() => {
-    $('#time').textContent = --t;
-    if (t <= 0) {
-      clearInterval(timer); clearTimeout(spawner); playing = false; $$('.bug').forEach(b => b.remove()); $('#gstart').disabled = false; $('#gstart').textContent = 'Play again';
-      if (score > best) { best = score; store.set('ba-best', best); $('#best').textContent = best; }
-      const verdict = score >= 25 ? 'Senior QA energy. Want a job?' : score >= 15 ? 'Production is safe. For now.' : score >= 8 ? 'Decent. Some bugs reached prod.' : 'The bugs won this sprint.';
-      $('#amsg').hidden = false; $('#amsg').textContent = `${score} bugs squashed. ${verdict}`;
-      if (score >= 15) { unlock('squash'); confetti(); }
-    }
-  }, 1000);
-};
-
-/* ---------- matrix rain ---------- */
-const cv = $('#matrix'), cx = cv.getContext('2d'); let mOn = false, mRaf, drops = [];
-const toggleMatrix = () => {
-  mOn = !mOn; cv.classList.toggle('on', mOn);
-  if (mOn) { cv.width = innerWidth; cv.height = innerHeight; drops = Array(Math.ceil(cv.width / 16)).fill(0).map(() => Math.random() * -50);
-    const draw = () => { cx.fillStyle = 'rgba(11,20,22,.12)'; cx.fillRect(0, 0, cv.width, cv.height); cx.fillStyle = '#7ee0b0'; cx.font = '14px JetBrains Mono, monospace';
-      drops.forEach((y, i) => { cx.fillText('01{}<>;=C#.NET'[Math.floor(Math.random() * 14)], i * 16, y * 16); drops[i] = y * 16 > cv.height && Math.random() > .97 ? 0 : y + 1; });
-      mRaf = requestAnimationFrame(draw); }; draw(); pr && pr('matrix: on. type matrix again to exit.', 'c'); }
-  else { cancelAnimationFrame(mRaf); cx.clearRect(0, 0, cv.width, cv.height); }
-};
-
-/* ---------- confetti ---------- */
-function confetti() {
-  if (RM) return; const cols = ['#ff6a3d', '#7cc4ff', '#7ee0b0', '#ffd166', '#d7a6ff'];
-  for (let i = 0; i < 90; i++) { const c = document.createElement('i'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % 5]; c.style.animationDuration = 1.8 + Math.random() * 2 + 's'; c.style.animationDelay = Math.random() * .4 + 's'; document.body.append(c); setTimeout(() => c.remove(), 4500); }
-}
-
 /* ---------- command palette ---------- */
 const go = h => { $(h)?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 const ACTIONS = [
   ['Go to About', 'section', () => go('#about')], ['Go to SayabiDevs services', 'section', () => go('#sayabidevs')], ['Try the live demos', 'section', () => go('#demos')],
-  ['See the 2027 product roadmap', 'section', () => go('#road')], ['Go to Projects and stack', 'section', () => go('#work')], ['Go to Recognition', 'section', () => go('#achievements')],
-  ['Drive through the 3D city', 'play', () => { go('#world'); setTimeout(() => $('#enter')?.click(), 600); }], ['Open the Hall of Fame', 'section', () => go('#fame')], ['Book a Topmate session', 'link', () => window.open('https://topmate.io/bilalahmer', '_blank')], ['Go to Travel photos', 'section', () => go('#travel')], ['Open the terminal', 'play', () => { go('#play'); setTimeout(() => tin.focus({ preventScroll: true }), 500); }], ['Play Bug Squash', 'play', () => { go('#play'); $('#gstart').click(); }],
-  ['Toggle matrix rain', 'fun', () => toggleMatrix()], ['Throw confetti', 'fun', () => confetti()], ['Show my secrets', 'fun', () => $('#achD').showModal()],
+  ['See the 2027 product roadmap', 'section', () => go('#road')], ['Go to Projects and stack', 'section', () => go('#work')], ['Go to Mentoring and Times Square', 'section', () => go('#mentoring')],
+  ['Open the Hall of Fame', 'section', () => go('#fame')], ['Go to Travel photos', 'section', () => go('#travel')], ['Book a Topmate session', 'link', () => window.open('https://topmate.io/bilalahmer', '_blank')],
   ['Copy email address', 'contact', () => copyMail()], ['Start a project', 'contact', () => go('#contact')], ['Open resume PDF', 'contact', () => window.open('assets/Bilal_Ahmer_Resume.pdf', '_blank')],
   ['Open LinkedIn', 'link', () => window.open('https://www.linkedin.com/in/bilalahmer/', '_blank')], ['Open GitHub', 'link', () => window.open('https://github.com/BilalAhmerCS', '_blank')],
 ];
 const pal = $('#pal'), palIn = $('#palIn'); let palSel = 0, palItems = [];
 const drawPal = () => {
   const q = palIn.value.toLowerCase(); palItems = ACTIONS.filter(a => a[0].toLowerCase().includes(q) || a[1].includes(q)); palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
-  $('#palList').innerHTML = palItems.map((a, i) => `<li><button class="${i == palSel ? 'act' : ''}" data-i="${i}">${a[0]}<small>${a[1]}</small></button></li>`).join('') || '<li class="note" style="padding:14px">No matches. Try "play" or "contact".</li>';
+  $('#palList').innerHTML = palItems.map((a, i) => `<li><button class="${i == palSel ? 'act' : ''}" data-i="${i}">${a[0]}<small>${a[1]}</small></button></li>`).join('') || '<li class="note" style="padding:14px">No matches. Try "contact" or "demos".</li>';
   $$('#palList button').forEach(b => b.onclick = () => doPal(+b.dataset.i));
 };
 const doPal = i => { const a = palItems[i]; if (!a) return; pal.close(); a[2](); };
-const openPal = () => { palIn.value = ''; palSel = 0; drawPal(); pal.showModal(); palIn.focus(); unlock('palette'); };
+const openPal = () => { palIn.value = ''; palSel = 0; drawPal(); pal.showModal(); palIn.focus(); };
 $('#openPal').onclick = openPal;
 palIn.oninput = () => { palSel = 0; drawPal(); };
 palIn.onkeydown = e => {
@@ -337,14 +192,10 @@ palIn.onkeydown = e => {
 };
 pal.onclick = e => { if (e.target == pal) pal.close(); };
 
-/* ---------- keys: palette + konami ---------- */
-const KON = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']; let kp = 0;
+/* ---------- keys: palette ---------- */
 addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() == 'k') { e.preventDefault(); pal.open ? pal.close() : openPal(); return; }
-  if (e.key == '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openPal(); return; }
-  const k = e.key.length == 1 ? e.key.toLowerCase() : e.key;
-  kp = k == KON[kp] ? kp + 1 : (k == KON[0] ? 1 : 0);
-  if (kp == KON.length) { kp = 0; unlock('konami'); confetti(); toggleMatrix(); setTimeout(() => mOn && toggleMatrix(), 6000); }
+  if (e.key == '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openPal(); }
 });
 
 /* ---------- contact ---------- */
@@ -357,8 +208,5 @@ $('#cf').onsubmit = e => {
   $('#cfNote').textContent = `If your email app didn't open, send it to ${EMAIL}. Nothing has been sent yet.`;
 };
 
-window.BA = { unlock, toast, confetti };
-new IntersectionObserver(es => document.body.classList.toggle('inworld', es[0].isIntersecting), { rootMargin: '-50% 0px -50% 0px' }).observe($('#world'));
-/* console easter egg */
-console.log('%c Hey, fellow dev 👋 ', 'background:#ff6a3d;color:#1a0b05;font-weight:700;padding:4px 8px;border-radius:4px', '\nYou opened the console, so you are my kind of person. Try ↑↑↓↓←→←→BA on the page, or press Ctrl+K.\n' + EMAIL);
+console.log('%c Hey, fellow dev 👋 ', 'background:#f5f5f7;color:#000;font-weight:700;padding:4px 8px;border-radius:4px', '\nThanks for looking under the hood. Say hi: ' + EMAIL);
 }

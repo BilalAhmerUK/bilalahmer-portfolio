@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilal Ahmer · Full-Stack .NET Engineer, AI Automation Engineer & Founder of SayabiDevs</title>
-<meta name="claude:search" content="Personal portfolio website for a full-stack .NET engineer, mentor and founder of a software studio. Visitors drive forward through a glowing 3D night city where each landmark is a chapter of his story, collecting XP, browse a hall of fame wall of certificates, read about experience, services and product roadmap, try small interactive demos of an AI support chatbot, CRM pipeline, workflow automation and multi-tenant SaaS, play a terminal and a bug-squashing mini game, and view a travel map. Dark developer-style design with orange and sky-blue accents.">
+<meta name="claude:search" content="Personal portfolio website for a full-stack .NET engineer, team lead, mentor and founder of a software studio. Visitors scroll through a clean, cinematic one-page site with his story, the studio services and live demos of an AI support chatbot, CRM, workflow automation and SaaS, a product roadmap, projects, mentoring record with Times Square feature, a hall of fame wall of certificates, travel photos and a contact form.">
 <meta name="description" content="Bilal Ahmer is a Full-Stack .NET Engineer and Team Lead at Glidesk UK, based in Karachi, Pakistan, and founder of SayabiDevs, a studio building AI agents, AI chatbots, CRM, workflow automation and SaaS products. C#, ASP.NET Core, SQL Server, Azure.">
 <meta name="keywords" content="Bilal Ahmer, Bilal Ahmer .NET, Bilal Ahmer SayabiDevs, SayabiDevs, Full Stack .NET Engineer Pakistan, .NET Developer Karachi, ASP.NET Core Developer, C# Developer Pakistan, AI Automation Engineer, AI Agents Developer, AI Chatbot Developer, CRM Development, SaaS Development Pakistan, Optimizely Developer, Sitecore Developer, Team Lead Glidesk, Topmate Mentor">
 <meta name="author" content="Bilal Ahmer">
@@ -44,80 +44,50 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="preload" as="image" href="assets/bilal-ahmer-baku.webp">
 <link rel="stylesheet" href="styles.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Bilal Ahmer, home"><b>BA</b>bilal.ahmer</a>
-    <nav aria-label="Sections"><ul><li><a href="#world">The City</a></li><li><a href="#about">About</a></li><li><a href="#sayabidevs">SayabiDevs</a></li><li><a href="#lab">Products</a></li><li><a href="#work">Work</a></li><li><a href="#mentoring">Mentoring</a></li><li><a href="#fame">Hall of Fame</a></li><li><a href="#play">Play</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <nav aria-label="Sections"><ul><li><a href="#about">About</a></li><li><a href="#sayabidevs">SayabiDevs</a></li><li><a href="#lab">Products</a></li><li><a href="#work">Work</a></li><li><a href="#mentoring">Mentoring</a></li><li><a href="#fame">Hall of Fame</a></li><li><a href="#travel">Travel</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     <button class="kbtn" id="openPal" aria-label="Open command palette"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>Ctrl K</kbd></button>
   </div>
 </header>
 
 <main id="main">
-<section id="world" class="world city" aria-label="Interactive 3D neon city: drive through Bilal Ahmer's story">
-  <div class="cstick">
-    <canvas id="wcv" aria-hidden="true"></canvas>
-    <div class="intro" id="intro">
-      <div class="ibox">
-        <p class="iover">Tonight, you drive through the city of</p>
-        <p class="iname" aria-hidden="true"><span>B</span><span>i</span><span>l</span><span>a</span><span>l</span><span>&nbsp;</span><span>A</span><span>h</span><span>m</span><span>e</span><span>r</span></p>
-        <p class="isub">A 60-second trailer, 8 landmarks, one rocket launch</p>
-        <div class="row" style="justify-content:center;gap:12px"><button class="btn pri big" id="playTrailer">▶ Play the trailer</button><button class="btn big2" id="enter">Enter the city</button></div>
-        <button class="ilink" id="skip">or skip to the classic site ↓</button>
-        <p class="inote">Scroll to drive forward · collect the green XP crystals · sound on</p>
-      </div>
-    </div>
-    <div class="trailer" id="trailer" hidden aria-live="polite">
-      <div class="tbg" id="tbg"></div>
-      <div class="tbar top"></div><div class="tbar bot"></div>
-      <div class="ttxt"><img class="tlogo" id="tlogo" alt="" hidden><p class="tkick" id="tkick"></p><p class="ttitle" id="ttitle"></p></div>
-      <p class="tsub" id="tsub"></p>
-      <button class="tskip" id="tskip">Skip trailer →</button>
-    </div>
-    <div class="hud" id="hud" hidden>
-      <div class="htop"><span class="hlv">LV <b id="hlv">1</b></span><span class="hxb"><i id="hbar"></i></span><span class="mono"><b id="hxp">0</b> XP</span><button class="hbtn" id="snd">Sound on</button><button class="hbtn" id="vox">Voice on</button></div>
-      <nav class="chap" id="chap" aria-label="Chapters"></nav>
-      <div class="hhint">Scroll to drive ↓</div>
-      <button class="hexit" id="hexit">Skip the ride ↓</button>
-    </div>
-    <article class="ccard" id="ccard" aria-live="polite"></article>
-    <div class="levelup" id="levelup" aria-hidden="true"></div>
-  </div>
-</section>
 
-<section class="hero" id="home">
-  <div class="wrap">
-    <div>
-      <div class="badge"><span class="dot"></span>Open to freelance builds via SayabiDevs</div>
-      <h1>Bilal Ahmer</h1>
-      <div class="roles mono" aria-live="polite"><span id="role">Full-Stack .NET Engineer</span><span class="cur"></span></div>
-      <p class="lead">I design and ship enterprise web systems in C# and .NET, lead a ten-person engineering team at Glidesk UK, and run <strong>SayabiDevs</strong>, a studio building AI agents, automations and SaaS products for businesses.</p>
-      <div class="row">
-        <a class="btn pri" href="#contact">Start a project</a>
-        <a class="btn" href="#sayabidevs">Explore SayabiDevs</a>
-        <a class="btn" href="assets/Bilal_Ahmer_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      </div>
-      <div class="meta"><span>Karachi, Pakistan</span><span>Team Lead at Glidesk UK</span><span>Founder, SayabiDevs</span><span><a href="https://topmate.io/bilalahmer" target="_blank" rel="noopener">Top 1% mentor on Topmate</a></span></div>
+<section class="ahero" id="home">
+  <div class="wrap ah-in">
+    <p class="eyebrow"><span class="dot"></span>Founder of SayabiDevs · Team Lead at Glidesk UK</p>
+    <h1><span class="ln">Bilal Ahmer.</span><span class="ln grad">Engineer. Founder. Mentor.</span></h1>
+    <p class="lead c">I design and ship enterprise systems in C# and .NET, lead a ten-person engineering team at Glidesk UK, and build AI agents, automations and SaaS through <strong>SayabiDevs</strong>.</p>
+    <div class="row c">
+      <a class="btn pri" href="#contact">Start a project</a>
+      <a class="btn" href="#sayabidevs">Explore SayabiDevs</a>
+      <a class="btn ghost" href="assets/Bilal_Ahmer_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
     </div>
-    <div class="shot">
-      <div class="win">
-        <div class="bar"><i></i><i></i><i></i><span>~/baku/flame-towers.jpg</span></div>
+  </div>
+  <div class="zoom" id="zoom">
+    <div class="zstick">
+      <figure class="zimg" id="zimg">
         <img src="assets/bilal-ahmer-baku.webp" width="800" height="800" alt="Bilal Ahmer standing in front of the Flame Towers in Baku, Azerbaijan" fetchpriority="high">
-      </div>
-      <div class="code" aria-hidden="true"><span class="k">var</span> bilal = <span class="k">new</span> <span class="t">Engineer</span> {<br>&nbsp;&nbsp;Stack = <span class="s">".NET · C# · SQL · AI"</span>,<br>&nbsp;&nbsp;Leads = <span class="t">10</span>,<br>&nbsp;&nbsp;Founder = <span class="s">"SayabiDevs"</span>,<br>&nbsp;&nbsp;Mode = <span class="s" id="mode">"shipping"</span><br>};</div>
+        <figcaption class="zcap"><span>Karachi, Pakistan</span><span>Building for the world</span></figcaption>
+      </figure>
     </div>
   </div>
   <div class="wrap">
     <div class="stats">
-      <div><b data-count="3">0</b><em></em><span>years shipping production .NET</span></div>
+      <div><b data-count="3">0</b><span>years shipping production .NET</span></div>
       <div><b data-count="10">0</b><span>engineers led at Glidesk UK</span></div>
-      <div><b data-count="5">0</b><span>ADGM subsites built from scratch</span></div>
+      <div><b data-count="153">0</b><span>mentoring sessions on Topmate</span></div>
       <div><b>2<em>×</em></b><span>featured on Times Square billboards</span></div>
     </div>
   </div>
+</section>
+
+<section class="statement" aria-label="In short">
+  <div class="wrap"><p class="words" id="words">I build software that businesses run on. I led the ADGM platform from first commit to five live sites, I lead a team of ten for Glidesk in the UK, and Topmate put my face on Times Square, twice. Now I'm building SayabiDevs.</p></div>
 </section>
 
 <div class="marquee" aria-label="Recognition"><div>
@@ -131,7 +101,7 @@
 <section id="about" data-sec>
   <div class="wrap about">
     <div class="reveal">
-      <span class="kicker">level 01 · about</span>
+      <span class="kicker">about</span>
       <h2>Enterprise .NET by day, AI products by night.</h2>
       <p class="lead">I'm a full-stack .NET engineer with three-plus years building enterprise web applications in C#, ASP.NET Web Forms, ASP.NET Core, WCF, SQL Server and JavaScript, across HR, workforce management, finance and content platforms.</p>
       <p class="lead">Since June 2025 I've led a ten-member team at Glidesk UK across UI, backend and QA, owning planning, client communication and delivery. Before that I spent two years building the ADGM website and its five subsites, then led its migration from Sitecore to Optimizely. I treat AI tools like Claude, ChatGPT, Gemini and Grok as part of the craft, and now I build AI agents and automations for clients through SayabiDevs.</p>
@@ -157,7 +127,7 @@
   <div class="wrap">
     <div class="fhead reveal">
       <div>
-        <div class="brand"><img src="assets/img/sayabidevs-logo.webp" width="100" height="100" alt="SayabiDevs logo"><span class="kicker" style="margin:0">level 02 · founder · sayabidevs</span></div>
+        <div class="brand"><img src="assets/img/sayabidevs-logo.webp" width="100" height="100" alt="SayabiDevs logo"><span class="kicker" style="margin:0">founder · sayabidevs</span></div>
         <h2>SayabiDevs builds the software your business runs on.</h2>
         <p class="lead">Born at FAST NUCES Karachi, where the university featured it as a startup from the class of 2019, SayabiDevs is now a small, senior studio for AI agents, automations and SaaS. You get an engineer who has shipped payroll, HR and enterprise CMS systems, now pointing that experience at your workflows.</p>
       </div>
@@ -171,7 +141,7 @@
     <p class="note" style="margin-top:12px">Prices are starting points for a scoped first project. Final quotes depend on scope.</p>
 
     <div class="demos reveal" id="demos">
-      <span class="kicker">level 03 · live demos</span>
+      <span class="kicker">live demos</span>
       <h2>Try the work, right here.</h2>
       <p class="lead">Four small, working demos of what SayabiDevs builds. They run in your browser on sample data.</p>
       <div class="tabs" role="tablist" aria-label="Demos">
@@ -218,7 +188,7 @@
 <section id="lab" data-sec>
   <div class="wrap">
     <div class="reveal">
-      <span class="kicker">level 04 · sayabidevs lab</span>
+      <span class="kicker">sayabidevs lab</span>
       <h2>Small tools, shipped often.</h2>
       <p class="lead">A lineup of focused daily-use tools under one roof, each solving one problem well. Free to start, with premium features for heavy users. Coming through 2027.</p>
       <div class="filter" id="toolFilter" role="group" aria-label="Filter tools"></div>
@@ -226,14 +196,14 @@
     <div class="tools" id="tools"><article class="tool" data-cat="ai"><span class="eta">Jan 2027</span><h3>MeetingMind</h3><p>Upload meeting audio or notes; get summaries, action items and follow-up emails.</p></article><article class="tool" data-cat="biz"><span class="eta">Feb 2027</span><h3>InvoiceGen</h3><p>Professional invoices, quotations and PDF estimates in seconds.</p></article><article class="tool" data-cat="ai"><span class="eta">Mar 2027</span><h3>PDFTalk</h3><p>Ask questions about PDFs, extract information and summarise documents.</p></article><article class="tool" data-cat="ai"><span class="eta">Apr 2027</span><h3>ReplyPilot</h3><p>Professional email replies and follow-ups, drafted for you.</p></article><article class="tool" data-cat="dev"><span class="eta">May 2027</span><h3>DevKit</h3><p>JSON formatter, JWT decoder, regex tester and API response viewer.</p></article><article class="tool" data-cat="dev"><span class="eta">Jun 2027</span><h3>SEOQuick</h3><p>Simple website SEO checks, page analysis and recommendations.</p></article><article class="tool" data-cat="ai"><span class="eta">Jul 2027</span><h3>CVPilot</h3><p>CV improvement, job description matching and cover letters.</p></article><article class="tool" data-cat="biz"><span class="eta">Aug 2027</span><h3>ContentPilot</h3><p>Social captions, content calendars and repurposing.</p></article><article class="tool" data-cat="ai"><span class="eta">Sep 2027</span><h3>WebBrief</h3><p>Summarise web pages, articles and research sources.</p></article><article class="tool" data-cat="biz"><span class="eta">Oct 2027</span><h3>FormFlow</h3><p>Create forms, collect submissions and automate notifications.</p></article><article class="tool" data-cat="dev"><span class="eta">Nov 2027</span><h3>GuideGen</h3><p>Turn screenshots and workflows into user guides and documentation.</p></article><article class="tool" data-cat="dev"><span class="eta">Later</span><h3>AccessCheck</h3><p>Basic website accessibility checks with actionable reports.</p></article></div>
 
     <div class="reveal" style="margin-top:72px">
-      <span class="kicker">level 05 · pakistan saas</span>
+      <span class="kicker">pakistan saas</span>
       <h2>Bigger products for local businesses.</h2>
       <p class="lead">Three vertical SaaS products built for how businesses in Pakistan actually run. Pilots open in 2027.</p>
     </div>
     <div class="saas" id="saas"><article class="card reveal" style="--c:#7ee0b0"><h3>SocietyOS</h3><div class="who">Housing society and apartment management</div><p class="note">For Housing societies, apartment buildings and property managers.</p><ul><li>Billing and dues</li><li>Residents and complaints</li><li>Visitor management</li><li>Staff and financial reports</li></ul><div class="row" style="justify-content:space-between"><span class="tag">Pilot early 2027</span><a class="btn sm" href="mailto:bilalahmer.cs@gmail.com?subject=SocietyOS%20pilot">Join the pilot</a></div></article><article class="card reveal" style="--c:#ff6a3d"><h3>ServeOS</h3><div class="who">Restaurant, food and hotel management</div><p class="note">For Restaurants, cafés, bakeries, cloud kitchens and hotels.</p><ul><li>POS and kitchen orders</li><li>Online ordering and QR menus</li><li>Inventory and reservations</li><li>Hotel management</li></ul><div class="row" style="justify-content:space-between"><span class="tag">MVP spring 2027</span><a class="btn sm" href="mailto:bilalahmer.cs@gmail.com?subject=ServeOS%20pilot">Join the pilot</a></div></article><article class="card reveal" style="--c:#7cc4ff"><h3>RentOS</h3><div class="who">Product and equipment rental management</div><p class="note">For Event equipment, camera, electronics, furniture and tool rentals.</p><ul><li>Online listings and availability calendar</li><li>Bookings and deposits</li><li>Agreements and returns</li><li>Damage records</li></ul><div class="row" style="justify-content:space-between"><span class="tag">Pilot mid 2027</span><a class="btn sm" href="mailto:bilalahmer.cs@gmail.com?subject=RentOS%20pilot">Join the pilot</a></div></article></div>
 
     <div class="reveal" style="margin-top:72px">
-      <span class="kicker">level 06 · roadmap 2027</span>
+      <span class="kicker">roadmap 2027</span>
       <h2>2027, month by month.</h2>
       <p class="lead">What's planned to launch. Dates move when a product needs more time with real users.</p>
       <div class="road" id="road"><div><b>Jan</b><span>Launch <em>MeetingMind</em> · SocietyOS MVP pilot</span></div><div><b>Feb</b><span><em>InvoiceGen</em> · SocietyOS launch</span></div><div><b>Mar</b><span><em>PDFTalk</em> · ServeOS MVP</span></div><div><b>Apr</b><span><em>ReplyPilot</em> · ServeOS launch</span></div><div><b>May</b><span><em>DevKit</em></span></div><div><b>Jun</b><span><em>SEOQuick</em> · RentOS research and pilot</span></div><div><b>Jul</b><span><em>CVPilot</em> · RentOS MVP</span></div><div><b>Aug</b><span><em>ContentPilot</em> · RentOS launch</span></div><div><b>Sep</b><span><em>WebBrief</em> · ServeOS expansion</span></div><div><b>Oct</b><span><em>FormFlow</em> · SocietyOS expansion</span></div><div><b>Nov</b><span><em>GuideGen</em> · RentOS expansion</span></div><div><b>Dec</b><span>Double down on the tools and SaaS people use most</span></div></div>
@@ -243,7 +213,7 @@
 
 <section id="work" data-sec>
   <div class="wrap">
-    <div class="reveal"><span class="kicker">level 07 · work</span><h2>Projects and stack.</h2></div>
+    <div class="reveal"><span class="kicker">work</span><h2>Projects and stack.</h2></div>
     <div class="grid g2" style="margin-top:28px" id="projects"><article class="card proj reveal"><div class="row" style="justify-content:space-between;align-items:baseline"><h3><img class="lg" src="assets/img/glidesk-logo.webp" width="28" height="28" alt="Glidesk logo">Glidesk Workforce Management Platform</h3><a href="https://glidesk.com/" target="_blank" rel="noopener" class="mono" style="font-size:13px">glidesk.com ↗</a></div><p>Full-stack HR, Time Tracker, Payroll and Finance modules on ASP.NET Web Forms, C# and SQL Server, with WCF services and AWS Rekognition powering facial-recognition attendance.</p><div class="tags"><span class="tag">ASP.NET Web Forms</span><span class="tag">WCF</span><span class="tag">SQL Server</span><span class="tag">AWS Rekognition</span></div></article><article class="card proj reveal"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>ADGM Optimizely CMS Migration</h3><a href="https://github.com/BilalAhmerCS" target="_blank" rel="noopener" class="mono" style="font-size:13px">github ↗</a></div><p>Built the ADGM website and five subsites (Arbitration, Disclosure, Al Reem Island, FSRA, Reporting Entity) from scratch, then led the migration from Sitecore to Optimizely 12.25.9 with a custom scheduler service and package-conversion tool. Integrated Salesforce Pardot, a Salesforce chatbot, Optimizely Search &amp; Navigation, and Azure Key Vault across environments.</p><div class="tags"><span class="tag">Optimizely CMS</span><span class="tag">.NET Core</span><span class="tag">Sitecore</span><span class="tag">Azure Key Vault</span></div></article><article class="card proj reveal"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>Nema Holding UAE Website</h3><a href="https://github.com/BilalAhmerCS" target="_blank" rel="noopener" class="mono" style="font-size:13px">github ↗</a></div><p>Backend development and maintenance on Sitecore, Optimizely and ASP.NET Core: features, bug fixes and performance tuning.</p><div class="tags"><span class="tag">Sitecore</span><span class="tag">Optimizely</span><span class="tag">ASP.NET Core</span></div></article><article class="card proj reveal"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>Harvest Data Extraction &amp; CPS Conversion Tools</h3><a href="https://github.com/BilalAhmerCS" target="_blank" rel="noopener" class="mono" style="font-size:13px">github ↗</a></div><p>Two automation tools: a multi-source data extraction tool on Apps Script and APIs with error handling, and a CPS conversion tool with a custom web interface.</p><div class="tags"><span class="tag">Apps Script</span><span class="tag">APIs</span><span class="tag">Postman</span></div></article><article class="card proj reveal"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>GA Reporting &amp; Power Apps HR Onboarding</h3><a href="https://github.com/BilalAhmerCS" target="_blank" rel="noopener" class="mono" style="font-size:13px">github ↗</a></div><p>Google Analytics reporting for Merex City Walk and The Beach websites, plus a Power Apps HR onboarding tool built with HR stakeholders.</p><div class="tags"><span class="tag">Google Analytics</span><span class="tag">Power Apps</span></div></article><article class="card proj reveal"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>Ezdiagnose</h3><a href="#fame" class="mono" style="font-size:13px">startup ↗</a></div><p>A side-hustle startup I founded and led before SayabiDevs.</p><div class="tags"><span class="tag">Founder</span><span class="tag">Product</span></div></article></div>
     <div class="stack" id="stack"><div><b>languages</b>C#, Python, Java, C++, JavaScript, TypeScript, Apps Script</div><div><b>.net stack</b>ASP.NET Core, ASP.NET Web Forms, .NET, WCF</div><div><b>backend</b>Django, Node.js, Express.js</div><div><b>frontend</b>React, Next.js, TailwindCSS, HTML, CSS</div><div><b>databases</b>SQL Server, PostgreSQL, MongoDB</div><div><b>cloud &amp; devops</b>Microsoft Azure, Azure DevOps CI/CD, AWS Rekognition</div><div><b>cms</b>Optimizely (certified), Sitecore, WordPress, Kentico, Strapi</div><div><b>ai</b>Claude, ChatGPT, Gemini, Grok, prompt engineering, agents</div><div><b>tools</b>Visual Studio, VS Code, Postman, GitHub, GitLab, Fiddler, Power Apps</div></div>
   </div>
@@ -253,9 +223,9 @@
   <div class="wrap">
     <div class="mhead reveal">
       <div>
-        <span class="kicker">level 08 · mentoring</span>
+        <span class="kicker">mentoring</span>
         <h2>The only Pakistani, and the youngest mentor, featured twice by Topmate on Times Square.</h2>
-        <p class="lead">Mentoring is my favourite side quest. On Topmate I help students and engineers with careers, interviews, AI and .NET, and it put me in the Top 1% of mentors worldwide, earned the Top 0.1% badge, and lit up two Times Square billboards.</p>
+        <p class="lead">Mentoring is where I give back. On Topmate I help students and engineers with careers, interviews, AI and .NET, and it put me in the Top 1% of mentors worldwide, earned the Top 0.1% badge, and lit up two Times Square billboards.</p>
         <div class="row" style="margin-top:20px"><a class="btn pri" href="https://topmate.io/bilalahmer" target="_blank" rel="noopener">Book a session on Topmate ↗</a><span class="note">1:1 mentorship is free</span></div>
       </div>
       <figure class="tsq neon"><img src="assets/img/times-square.webp" width="1400" height="788" loading="lazy" alt="Times Square billboard showing Bilal Ahmer as one of Topmate's Top AI and ML Experts"><figcaption>Times Square, New York · Topmate's Top AI and ML Experts</figcaption></figure>
@@ -277,9 +247,9 @@
 <section id="fame" class="fame" data-sec>
   <div class="wrap">
     <div class="reveal">
-      <span class="kicker">level 09 · hall of fame</span>
+      <span class="kicker">hall of fame</span>
       <h2>The wall of fame.</h2>
-      <p class="lead">Every certificate, stage and badge, from my first debate in 2019 to the Times Square billboard. Hover to light them up, click to look closer.</p>
+      <p class="lead">Every certificate, stage and badge, from my first debate in 2019 to the Times Square billboard. Click any one to look closer.</p>
     </div>
     <div class="plaques" id="plaques">
       <div><b>1st in Pakistan</b><span>NED ITEC 2022, Data Science. Also 2nd in Web Dev.</span></div>
@@ -345,46 +315,26 @@
 
 
 <section id="travel" data-sec>
-  <div class="wrap travel2">
-    <div class="reveal">
-      <span class="kicker">level 10 · love to travel</span>
-      <h2>Code travels well. So do I.</h2>
-      <p class="lead">New cities reset how I think about problems. Baku has my heart for now: the Flame Towers at sunset and the stone lanes of the Old City. Drag the photos around, or shuffle the pile.</p>
-      <div class="row" style="margin-top:18px"><button class="btn" id="shuffle">Shuffle photos</button><button class="btn" id="spin">Where should I go next?</button></div>
-      <p class="note" id="spinOut" aria-live="polite" style="margin-top:12px"></p>
-    </div>
-    <div class="pile" id="pile">
-      <figure class="pol" style="--r:-6deg;--x:2%;--y:6%"><img src="assets/img/travel-snow.webp" width="506" height="900" loading="lazy" alt="Bilal Ahmer standing in a foggy, snowy forest"><figcaption>Chasing snow and fog</figcaption></figure>
-      <figure class="pol" style="--r:5deg;--x:40%;--y:0%"><img src="assets/img/travel-baku-old-city.webp" width="675" height="900" loading="lazy" alt="Bilal Ahmer in the stone streets of Baku Old City"><figcaption>Old City, Baku</figcaption></figure>
-      <figure class="pol" style="--r:-2deg;--x:18%;--y:20%"><img src="assets/bilal-ahmer-baku.webp" width="800" height="800" loading="lazy" alt="Bilal Ahmer in front of the Flame Towers in Baku, Azerbaijan"><figcaption>Flame Towers, Baku</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-
-<section id="play" data-sec>
   <div class="wrap">
-    <div class="reveal"><span class="kicker">level 11 · play</span><h2>Take a break. Break something.</h2><p class="lead">A real terminal and a bug-squashing game. There are secrets hidden around the site too: your progress shows bottom-left.</p></div>
-    <div class="play">
-      <div class="term" id="term">
-        <div class="bar"><i></i><i></i><i></i><span>guest@bilal: ~</span></div>
-        <div class="out" id="tout" aria-live="polite"></div>
-        <form id="tform"><span>guest@bilal:~$</span><input id="tin" aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help"></form>
-      </div>
-      <div class="card game">
-        <h3>Bug Squash</h3>
-        <div class="hud"><span>score <b id="score">0</b></span><span>best <b id="best">0</b></span><span><b id="time">20</b>s</span></div>
-        <div class="arena" id="arena"><div class="msgc" id="amsg">Ship happens. Squash as many bugs as you can in 20 seconds. Watch out for the gold ones.</div></div>
-        <button class="btn pri" id="gstart">Start round</button>
-      </div>
+    <div class="reveal center">
+      <span class="kicker">love to travel</span>
+      <h2>Code travels well. So do I.</h2>
+      <p class="lead c">New cities reset how I think about problems. Baku has my heart for now: the Flame Towers at sunset and the stone lanes of the Old City.</p>
+    </div>
+    <div class="gallery">
+      <figure class="reveal"><img src="assets/img/travel-snow.webp" width="506" height="900" loading="lazy" alt="Bilal Ahmer standing in a foggy, snowy forest"><figcaption>Chasing snow and fog</figcaption></figure>
+      <figure class="reveal big"><img src="assets/bilal-ahmer-baku.webp" width="800" height="800" loading="lazy" alt="Bilal Ahmer in front of the Flame Towers in Baku, Azerbaijan"><figcaption>Flame Towers, Baku</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/travel-baku-old-city.webp" width="675" height="900" loading="lazy" alt="Bilal Ahmer in the stone streets of Baku Old City"><figcaption>Old City, Baku</figcaption></figure>
     </div>
   </div>
 </section>
+
+
 
 <section id="contact" data-sec>
   <div class="wrap contact">
     <div class="reveal">
-      <span class="kicker">final level · contact</span>
+      <span class="kicker">contact</span>
       <h2>Let's build your next thing.</h2>
       <p class="lead">AI agents, automations, CRM, SaaS or .NET modernisation through SayabiDevs. Also happy to talk mentoring, speaking and senior .NET roles.</p>
       <div class="clinks">
@@ -407,16 +357,12 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Bilal Ahmer · Karachi, Pakistan · Founder of SayabiDevs</span><span>Built by hand in HTML, CSS and JS. Press <kbd>Ctrl K</kbd>, or try the Konami code.</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Bilal Ahmer · Karachi, Pakistan · Founder of SayabiDevs</span><span>Designed and built by hand. Press <kbd>Ctrl K</kbd> to jump anywhere.</span></div></footer>
 
-<button class="xp" id="xp" aria-label="Show secrets found"><span class="lv" id="lv">1</span><span class="xb"><i id="xbar"></i></span><span id="xtxt">0/12 secrets</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
-<canvas id="matrix" aria-hidden="true"></canvas>
 
 <dialog id="pal" class="pal" aria-label="Command palette"><input id="palIn" placeholder="Type a command or section…" aria-label="Search commands"><ul id="palList"></ul></dialog>
-<dialog id="achD" aria-label="Secrets"><div class="ach"><h3>Secrets found</h3><p class="note">Explore the site to unlock them all.</p><ul id="achList"></ul><button class="btn sm" id="achClose">Close</button></div></dialog>
 
 <script src="app.js"></script>
-<script type="module" src="city.js"></script>
 </body>
 </html>
