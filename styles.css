@@ -611,3 +611,38 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:13px}
 @media(max-width:760px){.eyebrow{font-size:13px}}
 
 .world.city{padding:0}
+
+/* trailer v2: full, sharp photos */
+.tbg{filter:blur(40px) saturate(1.2) brightness(.55);transform:scale(1.2)}
+.tbg.show{opacity:1;transform:scale(1.1)}
+.tframe{position:absolute;left:0;right:0;top:calc(11vh + 24px);height:52vh;display:grid;place-items:center;z-index:2;pointer-events:none}
+.timg{max-width:min(92vw,1100px);max-height:100%;width:auto;height:auto!important;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;transform:scale(1.04);transition:opacity 1s,transform 7s ease-out}
+.trailer.hasimg.txt .timg{opacity:1;transform:scale(1)}
+.trailer.hasimg .ttxt{place-content:end center;padding-bottom:calc(11vh + 70px)}
+.trailer.hasimg .ttitle{font-size:clamp(26px,3.6vw,52px);max-width:24ch}
+.trailer.hasimg .tkick{margin-bottom:8px}
+.ttitle.big{font-size:clamp(54px,11vw,140px)!important}
+.tsub{bottom:calc(11vh + 14px)}
+@media(max-width:760px){.tframe{height:42vh}.trailer.hasimg .ttxt{padding-bottom:calc(11vh + 96px)}}
+
+/* brand */
+.logo{gap:11px}
+.logo .mark{flex:none;border-radius:9px;box-shadow:0 4px 14px -4px rgba(255,79,109,.5)}
+.lname{display:flex;flex-direction:column;line-height:1.05;font:600 15.5px var(--sans);letter-spacing:-.015em;color:var(--ink)}
+.lname small{font:500 11px var(--sans);letter-spacing:.01em;color:var(--dim);margin-top:3px}
+
+/* advanced touches */
+.sprog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:100;pointer-events:none}
+.totop{position:fixed;right:18px;bottom:18px;z-index:55;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,20,24,.8);backdrop-filter:blur(12px);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+body.inworld .totop{opacity:0;pointer-events:none}
+.toast{bottom:74px}
+.card,.svc,.tool,.frame,.plaques div{position:relative}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.07),transparent 45%);opacity:0;transition:opacity .3s;z-index:0}
+.spot:hover::before{opacity:1}
+.spot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(255,138,76,.55),rgba(169,112,255,.3) 40%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.spot:hover::after{opacity:1}
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+#ktime{font-variant-numeric:tabular-nums}
+.timg{max-height:52vh}
+@media(max-width:760px){.timg{max-height:42vh}}

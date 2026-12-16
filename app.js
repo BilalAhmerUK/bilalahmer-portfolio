@@ -89,7 +89,7 @@ const KB = [
   { k: ['tech', 'stack', '.net', 'dotnet', 'language', 'framework', 'next'], a: 'Back ends in .NET and ASP.NET Core, front ends in Next.js and React, PostgreSQL or SQL Server, deployed on Azure or AWS. AI via Claude, OpenAI or Gemini depending on the job.', s: 'stack.md' },
   { k: ['whatsapp', 'channel', 'website', 'embed', 'integrat', 'slack', 'email'], a: 'The agent can live on your website, WhatsApp, email or Slack, and hand conversations to a human inbox when it is not confident.', s: 'integrations.md' },
   { k: ['data', 'privacy', 'secure', 'security', 'gdpr'], a: 'Your data stays in your own cloud account where possible, secrets go in a key vault, and the bot only answers from documents you approve.', s: 'security.md' },
-  { k: ['who', 'bilal', 'founder', 'about', 'experience'], a: 'SayabiDevs is run by Bilal Ahmer, a full-stack .NET engineer and team lead with 3+ years shipping enterprise systems for clients in the UK and UAE.', s: 'about.md' },
+  { k: ['who', 'bilal', 'founder', 'about', 'experience'], a: 'SayabiDevs is the independent studio of Bilal Ahmer, Team Lead at Glidesk UK, with 3+ years shipping enterprise .NET systems in the UK and UAE. It runs outside his work hours.', s: 'about.md' },
   { k: ['hi', 'hello', 'hey', 'salam', 'assalam'], a: 'Hello! I can answer questions about SayabiDevs services, pricing, timelines and tech. What are you building?', s: 'greeting' },
   { k: ['contact', 'call', 'meet', 'hire', 'talk', 'human'], a: `Handing you to a human: email ${EMAIL} or use the project brief form below and Bilal replies within a day.`, s: 'escalation → human' },
 ];
@@ -206,7 +206,7 @@ const JOKES = ['Why do C# devs wear glasses? Because they can\'t C sharp.', 'The
 const FORT = ['You will merge on the first try today.', 'A stored procedure you wrote years ago will finally make sense.', 'The bug is in the code you are sure is fine.', 'Ship small, ship often.', 'A client will say "quick change". It will not be quick.'];
 const C = {
   help: () => pr('commands:\n  about       who is this guy\n  skills      the stack\n  sayabidevs  the studio\n  services    what you can hire\n  products    the 2027 lineup\n  projects    past work\n  travel      where I have been\n  contact     reach me\n  resume      open the PDF\n  joke | fortune | coffee | whoami | date\n  matrix      toggle the rain\n  game        play Bug Squash\n  clear       wipe the screen\n…and a few hidden ones.', 'h'),
-  about: () => pr('Bilal Ahmer. Full-stack .NET engineer, Team Lead at Glidesk UK (10 engineers), founder of SayabiDevs. Karachi, Pakistan. Top 1% mentor on Topmate.'),
+  about: () => pr('Bilal Ahmer. Full-stack .NET engineer, Team Lead at Glidesk UK (10 engineers). Builds his own products after hours at SayabiDevs. Karachi, Pakistan. Top 1% mentor on Topmate.'),
   topmate: () => { pr('Top 1% mentor · 153 sessions · 5/5 from 49 ratings. Opening topmate.io/bilalahmer…', 'c'); window.open('https://topmate.io/bilalahmer', '_blank'); },
   fame: () => { pr('47 certificates, stages and badges. Walking you to the wall…'); go('#fame'); },
   fly: () => { pr('Starting the engine. 🚗'); go('#world'); setTimeout(() => $('#enter')?.click(), 600); },
@@ -347,5 +347,20 @@ $('#cf').onsubmit = e => {
 window.BA = { unlock, toast, confetti };
 new IntersectionObserver(es => document.body.classList.toggle('inworld', es[0].isIntersecting), { rootMargin: '-50% 0px -50% 0px' }).observe($('#world'));
 /* console easter egg */
+
+/* ---------- advanced touches ---------- */
+{
+  const sp = $('#sprog'), tt = $('#totop');
+  const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; sp.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; tt.classList.toggle('show', scrollY > innerHeight * 1.5); };
+  addEventListener('scroll', upd, { passive: true }); upd();
+  tt.onclick = () => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  const kt = $('#ktime');
+  const clock = () => { try { const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }).format(new Date()); kt.textContent = `Karachi ${t}`; } catch {} };
+  clock(); setInterval(clock, 20000);
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    $$('.card,.svc,.tool,.plaques div,.clinks a,.clinks button').forEach(el => { el.classList.add('spot'); el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--sx', e.clientX - r.left + 'px'); el.style.setProperty('--sy', e.clientY - r.top + 'px'); }); });
+    if (!RM) $$('.btn').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; }); b.addEventListener('pointerleave', () => b.style.transform = ''); });
+  }
+}
 console.log('%c Hey, fellow dev 👋 ', 'background:#ff6a3d;color:#1a0b05;font-weight:700;padding:4px 8px;border-radius:4px', '\nYou opened the console, so you are my kind of person. Try ↑↑↓↓←→←→BA on the page, or press Ctrl+K.\n' + EMAIL);
 }
