@@ -468,3 +468,24 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 @media(prefers-reduced-motion:reduce){.iname span,.iover,.isub,.btn.big,.ilink,.inote{opacity:1;filter:none;transform:none}body::after{display:none}}
 
 body.inworld .xp{opacity:0;pointer-events:none}.xp{transition:opacity .4s}
+
+/* ===== v4: neon city ===== */
+.world.city{height:900vh;overflow:visible;background:#090418}
+.cstick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.city #wcv{cursor:default;touch-action:pan-y}
+.chap{position:absolute;right:clamp(12px,2.5vw,28px);top:50%;transform:translateY(-50%);display:grid;gap:6px}
+.chap button{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:36px;border:0;background:transparent;color:#cfc3ff;font:600 13px var(--sans);cursor:pointer;padding:0}
+.chap button span{opacity:0;transform:translateX(6px);transition:.25s;background:rgba(9,4,24,.8);padding:4px 10px;border-radius:999px;border:1px solid #3b1d7a}
+.chap button:hover span,.chap button:focus-visible span{opacity:1;transform:none}
+.chap i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid #5b3fb0;background:rgba(9,4,24,.75);font:600 12px var(--mono)}
+.chap button.ok i{background:#3dffb0;border-color:#3dffb0;color:#042014;box-shadow:0 0 14px #3dffb0}
+.ccard{position:absolute;left:clamp(12px,4vw,56px);bottom:clamp(70px,10vh,110px);width:min(430px,calc(100% - 24px));padding:22px;border-radius:22px;background:linear-gradient(160deg,rgba(26,14,52,.9),rgba(8,4,20,.9));border:1px solid rgba(255,79,216,.4);box-shadow:0 40px 80px -30px #000,0 0 60px -20px rgba(255,79,216,.5);backdrop-filter:blur(12px);opacity:0;transform:translateY(24px) scale(.98);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3}
+.ccard.in{opacity:1;transform:none;pointer-events:auto}
+.ccard .qch{font:600 12.5px var(--mono);color:#ffd166}
+.ccard h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 10px;background:none;color:#fff;-webkit-text-fill-color:#fff}
+.ccard p{color:#cbbfe6;font-size:15.5px;margin:0 0 12px}
+.city .htop{border-color:rgba(255,79,216,.35);background:rgba(9,4,24,.72)}
+.city .hhint{animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+.city .intro{background:radial-gradient(ellipse at center,rgba(9,4,24,.15),rgba(9,4,24,.8) 70%)}
+@media(max-width:760px){.chap{display:none}.ccard{bottom:64px;left:12px;right:12px;width:auto;padding:16px}.ccard p{font-size:14.5px}.city .hhint{bottom:24px}.city .hexit{display:none}}

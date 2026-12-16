@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilal Ahmer · Full-Stack .NET Engineer, AI Automation Engineer & Founder of SayabiDevs</title>
-<meta name="claude:search" content="Personal portfolio website for a full-stack .NET engineer, mentor and founder of a software studio. Visitors enter a 3D globe in space and complete quests at the places in his story, browse a hall of fame wall of certificates, read about experience, services and product roadmap, try small interactive demos of an AI support chatbot, CRM pipeline, workflow automation and multi-tenant SaaS, play a terminal and a bug-squashing mini game, and view a travel map. Dark developer-style design with orange and sky-blue accents.">
+<meta name="claude:search" content="Personal portfolio website for a full-stack .NET engineer, mentor and founder of a software studio. Visitors drive forward through a glowing 3D night city where each landmark is a chapter of his story, collecting XP, browse a hall of fame wall of certificates, read about experience, services and product roadmap, try small interactive demos of an AI support chatbot, CRM pipeline, workflow automation and multi-tenant SaaS, play a terminal and a bug-squashing mini game, and view a travel map. Dark developer-style design with orange and sky-blue accents.">
 <meta name="description" content="Bilal Ahmer is a Full-Stack .NET Engineer and Team Lead at Glidesk UK, based in Karachi, Pakistan, and founder of SayabiDevs, a studio building AI agents, AI chatbots, CRM, workflow automation and SaaS products. C#, ASP.NET Core, SQL Server, Azure.">
 <meta name="keywords" content="Bilal Ahmer, Bilal Ahmer .NET, Bilal Ahmer SayabiDevs, SayabiDevs, Full Stack .NET Engineer Pakistan, .NET Developer Karachi, ASP.NET Core Developer, C# Developer Pakistan, AI Automation Engineer, AI Agents Developer, AI Chatbot Developer, CRM Development, SaaS Development Pakistan, Optimizely Developer, Sitecore Developer, Team Lead Glidesk, Topmate Mentor">
 <meta name="author" content="Bilal Ahmer">
@@ -51,34 +51,34 @@
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Bilal Ahmer, home"><b>BA</b>bilal.ahmer</a>
-    <nav aria-label="Sections"><ul><li><a href="#world">World</a></li><li><a href="#about">About</a></li><li><a href="#sayabidevs">SayabiDevs</a></li><li><a href="#lab">Products</a></li><li><a href="#work">Work</a></li><li><a href="#mentoring">Mentoring</a></li><li><a href="#fame">Hall of Fame</a></li><li><a href="#play">Play</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <nav aria-label="Sections"><ul><li><a href="#world">The City</a></li><li><a href="#about">About</a></li><li><a href="#sayabidevs">SayabiDevs</a></li><li><a href="#lab">Products</a></li><li><a href="#work">Work</a></li><li><a href="#mentoring">Mentoring</a></li><li><a href="#fame">Hall of Fame</a></li><li><a href="#play">Play</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     <button class="kbtn" id="openPal" aria-label="Open command palette"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>Ctrl K</kbd></button>
   </div>
 </header>
 
 <main id="main">
-<section id="world" class="world" aria-label="Interactive 3D world: Bilal Ahmer's story as quests on a globe">
-  <canvas id="wcv" aria-hidden="true"></canvas>
-  <div id="wlabels"></div>
-  <div class="burstwrap"></div>
-  <div class="intro" id="intro">
-    <div class="ibox">
-      <p class="iover">You are entering the world of</p>
-      <p class="iname" aria-hidden="true"><span>B</span><span>i</span><span>l</span><span>a</span><span>l</span><span>&nbsp;</span><span>A</span><span>h</span><span>m</span><span>e</span><span>r</span></p>
-      <p class="isub">Engineer · Founder of SayabiDevs · Top 1% mentor · Explorer</p>
-      <button class="btn pri big" id="enter">Enter the world</button>
-      <button class="ilink" id="skip">or skip to the classic site ↓</button>
-      <p class="inote">8 quests · 1,050 XP · sound on, headphones recommended</p>
+<section id="world" class="world city" aria-label="Interactive 3D neon city: drive through Bilal Ahmer's story">
+  <div class="cstick">
+    <canvas id="wcv" aria-hidden="true"></canvas>
+    <div class="intro" id="intro">
+      <div class="ibox">
+        <p class="iover">Tonight, you drive through the city of</p>
+        <p class="iname" aria-hidden="true"><span>B</span><span>i</span><span>l</span><span>a</span><span>l</span><span>&nbsp;</span><span>A</span><span>h</span><span>m</span><span>e</span><span>r</span></p>
+        <p class="isub">8 landmarks · 8 chapters · one rocket launch</p>
+        <button class="btn pri big" id="enter">Enter the city</button>
+        <button class="ilink" id="skip">or skip to the classic site ↓</button>
+        <p class="inote">Scroll to drive forward · collect the green XP crystals · sound on</p>
+      </div>
     </div>
+    <div class="hud" id="hud" hidden>
+      <div class="htop"><span class="hlv">LV <b id="hlv">1</b></span><span class="hxb"><i id="hbar"></i></span><span class="mono"><b id="hxp">0</b> XP</span><button class="hbtn" id="snd">Sound on</button></div>
+      <nav class="chap" id="chap" aria-label="Chapters"></nav>
+      <div class="hhint">Scroll to drive ↓</div>
+      <button class="hexit" id="hexit">Skip the ride ↓</button>
+    </div>
+    <article class="ccard" id="ccard" aria-live="polite"></article>
+    <div class="levelup" id="levelup" aria-hidden="true"></div>
   </div>
-  <div class="hud" id="hud" hidden>
-    <div class="htop"><span class="hlv">LV <b id="hlv">1</b></span><span class="hxb"><i id="hbar"></i></span><span class="mono"><b id="hxp">0</b> XP</span><button class="hbtn" id="snd" aria-pressed="true">Sound on</button></div>
-    <nav class="qlog" aria-label="Quest log"><h3>Quest log <span id="qcount">0/8</span></h3><ol id="qlist"></ol></nav>
-    <div class="hhint">Drag to spin the world · click a glowing beacon</div>
-    <button class="hexit" id="hexit">Explore the rest ↓</button>
-  </div>
-  <aside class="quest" id="quest" hidden aria-live="polite"></aside>
-  <div class="levelup" id="levelup" aria-hidden="true"></div>
 </section>
 
 <section class="hero" id="home">
@@ -410,6 +410,6 @@
 <dialog id="achD" aria-label="Secrets"><div class="ach"><h3>Secrets found</h3><p class="note">Explore the site to unlock them all.</p><ul id="achList"></ul><button class="btn sm" id="achClose">Close</button></div></dialog>
 
 <script src="app.js"></script>
-<script type="module" src="world.js"></script>
+<script type="module" src="city.js"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@ const SECRETS = [
   ['crm', 'Closer', 'Moved a lead to Won'],
   ['flow', 'Automator', 'Ran the workflow demo'],
   ['globe', 'Globetrotter', 'Asked where to travel next'],
-  ['quests', 'World saver', 'Completed all 8 quests in the 3D world'],
+  ['quests', 'Liftoff', 'Drove through all 8 chapters and launched the rocket'],
   ['fame', 'Museum visitor', 'Inspected 5 items on the wall of fame'],
   ['konami', 'Old school', 'Entered the Konami code'],
 ];
@@ -222,7 +222,7 @@ const C = {
   about: () => pr('Bilal Ahmer. Full-stack .NET engineer, Team Lead at Glidesk UK (10 engineers), founder of SayabiDevs. Karachi, Pakistan. Top 1% mentor on Topmate.'),
   topmate: () => { pr('Top 1% mentor · 153 sessions · 5/5 from 49 ratings. Opening topmate.io/bilalahmer…', 'c'); window.open('https://topmate.io/bilalahmer', '_blank'); },
   fame: () => { pr('47 certificates, stages and badges. Walking you to the wall…'); go('#fame'); },
-  fly: () => { pr('Warping to the world. ✈'); go('#world'); setTimeout(() => $('#enter')?.click(), 600); },
+  fly: () => { pr('Starting the engine. 🚗'); go('#world'); setTimeout(() => $('#enter')?.click(), 600); },
   skills: () => pr('C# · .NET · ASP.NET Core · Web Forms · WCF\nSQL Server · PostgreSQL · MongoDB\nReact · TypeScript · Next.js · Tailwind\nAzure · Azure DevOps · AWS Rekognition\nOptimizely (certified) · Sitecore\nClaude · ChatGPT · Gemini · Grok · agents'),
   sayabidevs: () => pr('SayabiDevs: a studio for AI agents, chatbots, CRM, workflow automation and SaaS. Three tracks: client services, small daily-use tools, and Pakistan-focused SaaS (SocietyOS, ServeOS, RentOS).'),
   services: () => pr('AI support agent ........ from $150\nAI chatbot + KB .......... from $150\nCRM automation ........... from $200\nWorkflow automation ...... from $150\nCustom CRM ............... from $400\n.NET modernisation ....... from $200\nSaaS development ......... scoped'),
@@ -315,7 +315,7 @@ const go = h => { $(h)?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 const ACTIONS = [
   ['Go to About', 'section', () => go('#about')], ['Go to SayabiDevs services', 'section', () => go('#sayabidevs')], ['Try the live demos', 'section', () => go('#demos')],
   ['See the 2027 product roadmap', 'section', () => go('#road')], ['Go to Projects and stack', 'section', () => go('#work')], ['Go to Recognition', 'section', () => go('#achievements')],
-  ['Enter the 3D world', 'play', () => { go('#world'); setTimeout(() => $('#enter')?.click(), 600); }], ['Open the Hall of Fame', 'section', () => go('#fame')], ['Book a Topmate session', 'link', () => window.open('https://topmate.io/bilalahmer', '_blank')], ['Go to Travel photos', 'section', () => go('#travel')], ['Open the terminal', 'play', () => { go('#play'); setTimeout(() => tin.focus({ preventScroll: true }), 500); }], ['Play Bug Squash', 'play', () => { go('#play'); $('#gstart').click(); }],
+  ['Drive through the 3D city', 'play', () => { go('#world'); setTimeout(() => $('#enter')?.click(), 600); }], ['Open the Hall of Fame', 'section', () => go('#fame')], ['Book a Topmate session', 'link', () => window.open('https://topmate.io/bilalahmer', '_blank')], ['Go to Travel photos', 'section', () => go('#travel')], ['Open the terminal', 'play', () => { go('#play'); setTimeout(() => tin.focus({ preventScroll: true }), 500); }], ['Play Bug Squash', 'play', () => { go('#play'); $('#gstart').click(); }],
   ['Toggle matrix rain', 'fun', () => toggleMatrix()], ['Throw confetti', 'fun', () => confetti()], ['Show my secrets', 'fun', () => $('#achD').showModal()],
   ['Copy email address', 'contact', () => copyMail()], ['Start a project', 'contact', () => go('#contact')], ['Open resume PDF', 'contact', () => window.open('assets/Bilal_Ahmer_Resume.pdf', '_blank')],
   ['Open LinkedIn', 'link', () => window.open('https://www.linkedin.com/in/bilalahmer/', '_blank')], ['Open GitHub', 'link', () => window.open('https://github.com/BilalAhmerCS', '_blank')],
@@ -358,7 +358,7 @@ $('#cf').onsubmit = e => {
 };
 
 window.BA = { unlock, toast, confetti };
-new IntersectionObserver(es => document.body.classList.toggle('inworld', es[0].isIntersecting), { threshold: .4 }).observe($('#world'));
+new IntersectionObserver(es => document.body.classList.toggle('inworld', es[0].isIntersecting), { rootMargin: '-50% 0px -50% 0px' }).observe($('#world'));
 /* console easter egg */
 console.log('%c Hey, fellow dev 👋 ', 'background:#ff6a3d;color:#1a0b05;font-weight:700;padding:4px 8px;border-radius:4px', '\nYou opened the console, so you are my kind of person. Try ↑↑↓↓←→←→BA on the page, or press Ctrl+K.\n' + EMAIL);
 }
