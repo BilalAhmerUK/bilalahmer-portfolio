@@ -245,8 +245,54 @@ const showCard = i => {
   if (i < 0) return;
   const c = CH[i];
   setTimeout(() => { card.innerHTML = `<div class="qch">${c.boss ? 'Final level' : 'Chapter ' + String(i + 1).padStart(2, '0')} · ${c.place} · ${c.yr}</div><h2>${c.n}</h2><p>${c.s}</p>${c.boss ? '<div class="row"><a class="btn pri sm" href="#contact">Board the rocket</a><a class="btn sm" href="#lab">See the roadmap</a></div>' : ''}`; card.classList.add('in'); }, 160);
+  say(`${c.n}. ${c.s.split('. ')[0]}.`);
   if (!got.has(c.id)) { got.add(c.id); store.set('ba-city', [...got]); chime(c.boss); addXP(c.boss ? 300 : 100, `Chapter unlocked: ${c.n}`); if (got.size == CH.length) { BA.unlock('quests'); BA.confetti(); } }
 };
+
+
+/* ================= narrator ================= */
+let voxOn = store.get('ba-voice', true), VOICE = null;
+const pickVoice = () => { if (!('speechSynthesis' in window)) return; const vs = speechSynthesis.getVoices(); const pref = [/Google UK English Male/i, /Microsoft (Ryan|Guy|Christopher|Andrew|Brian).*Natural/i, /Daniel/i, /Microsoft (George|Ryan)/i, /Google US English/i, /en-GB/i, /en-US/i, /^en/i]; for (const r of pref) { const v = vs.find(v => r.test(v.name) || r.test(v.lang)); if (v) { VOICE = v; return; } } };
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const say = (text, onend, force) => {
+  if (!('speechSynthesis' in window) || (!voxOn && !force)) { onend && setTimeout(onend, Math.max(2200, text.length * 62)); return; }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); if (VOICE) u.voice = VOICE; u.rate = .9; u.pitch = .78; u.volume = 1; let done = false; const fin = () => { if (done) return; done = true; onend && onend(); }; u.onend = fin; u.onerror = fin; setTimeout(fin, 2500 + text.length * 90); speechSynthesis.speak(u); }
+  catch { onend && setTimeout(onend, 2500); }
+};
+const boom = () => { if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(32, t + 1.6); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + 2.2); o.connect(g); g.connect(master); o.start(t); o.stop(t + 2.3); noise(1.4, 3000, 200, .06); };
+const TR = [
+  { k: '', t: 'In a world that runs on software…', v: 'In a world that runs on software…' },
+  { img: 'assets/img/fast-sayabidevs.webp', k: 'Karachi · 2019', t: 'One student started building.', v: 'One student from Karachi started building. At FAST, he co-founded a startup before he even graduated.' },
+  { img: 'assets/fame/f53.webp', k: 'Wall Street · 2023', t: 'From a campus lab to JPMorgan.', v: 'From a campus lab… to Wall Street, writing code for traders at JPMorgan Chase.' },
+  { img: 'assets/fame/f38.webp', k: 'Abu Dhabi · 2023 – 2025', t: 'He built the platforms behind ADGM.', v: 'In Abu Dhabi, he built the ADGM website and five subsites from scratch.' },
+  { img: 'assets/img/hhs-stage.webp', k: 'On stage', t: 'He gave his knowledge away.', v: 'He took the stage across Pakistan, and gave his knowledge away.' },
+  { img: 'assets/img/glidesk-logo.webp', k: 'London · 2025', t: 'Now he leads a team of ten.', v: 'Today, he leads a team of ten engineers for Glidesk in the United Kingdom.', contain: 1 },
+  { img: 'assets/img/times-square.webp', k: 'Times Square · New York', t: 'Then his face lit up Times Square. Twice.', v: 'And then… his face lit up Times Square. Twice. The only Pakistani, and the youngest mentor, Topmate ever featured there.' },
+  { img: 'assets/img/travel-baku-old-city.webp', k: 'Baku', t: 'He chases new horizons.', v: 'He chases new horizons.' },
+  { img: 'assets/img/sayabidevs-logo.webp', k: 'SayabiDevs · 2027', t: 'Now, he is building something bigger.', v: 'Now… he is building something bigger.', contain: 1 },
+  { k: 'This winter', t: 'BILAL AHMER', v: 'Bilal Ahmer. The story is still being written.', big: 1 },
+];
+let trIdx = -1, trOn = false;
+const trEl = $('#trailer'), tbg = $('#tbg');
+const trScene = () => {
+  if (!trOn) return; trIdx++;
+  if (trIdx >= TR.length) return endTrailer();
+  const sc = TR[trIdx]; trEl.classList.remove('txt'); tbg.classList.remove('show');
+  setTimeout(() => {
+    if (!trOn) return;
+    const lg = $('#tlogo'); lg.hidden = !sc.contain; if (sc.contain) lg.src = sc.img;
+    tbg.style.backgroundImage = sc.img && !sc.contain ? `url(${sc.img})` : 'none';
+    void tbg.offsetWidth; if (sc.img && !sc.contain) tbg.classList.add('show');
+    $('#tkick').textContent = sc.k; $('#ttitle').textContent = sc.t; $('#ttitle').style.fontSize = sc.big ? 'clamp(54px,11vw,140px)' : ''; $('#tsub').textContent = sc.v;
+    trEl.classList.add('txt'); boom();
+    say(sc.v, () => setTimeout(trScene, 700), true);
+  }, trIdx ? 700 : 300);
+};
+const startTrailer = () => { initAudio(); AC && AC.state == 'suspended' && AC.resume(); trOn = true; trIdx = -1; $('#intro').classList.add('gone'); trEl.hidden = false; requestAnimationFrame(() => trEl.classList.add('on')); trScene(); };
+const endTrailer = () => { trOn = false; try { speechSynthesis.cancel(); } catch {} trEl.classList.remove('on'); setTimeout(() => trEl.hidden = true, 800); enter(); setTimeout(() => say('This is his city. Scroll, and drive through his story.'), 1500); };
+$('#playTrailer').onclick = startTrailer; $('#tskip').onclick = endTrailer;
+$('#vox').onclick = () => { voxOn = !voxOn; store.set('ba-voice', voxOn); $('#vox').textContent = voxOn ? 'Voice on' : 'Voice off'; if (!voxOn) try { speechSynthesis.cancel(); } catch {} };
+$('#vox').textContent = voxOn ? 'Voice on' : 'Voice off';
 
 /* ================= scroll → camera ================= */
 const W = { w: 1, h: 1 };
@@ -272,7 +318,7 @@ const look = new THREE.Vector3();
 function loop(now) {
   if (!visible) return; requestAnimationFrame(loop);
   const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
-  const p = prog(); if (p > .004 && !entered) enter();
+  const p = prog(); if (p > .004 && !entered && !trOn) enter();
   const raw = p * CH.length, seg = Math.min(CH.length - 1, Math.floor(raw)), f = raw >= CH.length ? 1 : ease(raw - seg);
   const targetZ = stops[seg] + (stops[seg + 1] - stops[seg]) * f;
   camZ += (targetZ - camZ) * Math.min(1, dt * 4); speed = speed * .9 + Math.abs(camZ - prevZ) / Math.max(dt, .001) * .1; prevZ = camZ;
