@@ -698,3 +698,57 @@ body.inworld .totop{opacity:0;pointer-events:none}
 .hero .btn.pri{background:linear-gradient(135deg,#ff7a45,#ff4f6d);color:#fff;box-shadow:0 10px 30px -10px rgba(255,90,80,.6)}
 .hero .btn.pri:hover{filter:brightness(1.08)}
 .hero .roles{color:#7cc4ff}
+
+/* projects v2 */
+.projgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.proj.feat{grid-column:span 3}
+@media(min-width:900px){.projgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.projgrid .proj{grid-column:span 2}.projgrid .proj.feat{grid-column:span 3}}
+@media(max-width:899px){.projgrid{grid-template-columns:1fr}.proj.feat{grid-column:auto}}
+.pmeta{display:flex;justify-content:space-between;gap:10px;font:500 12.5px var(--mono);color:var(--dim);margin-bottom:10px}
+.proj h3{display:flex;gap:10px;align-items:center;font-size:19px}
+.proj.feat h3{font-size:23px}
+.proj ul{margin:0 0 12px;padding-left:18px;color:var(--mute);font-size:14.5px}
+.proj ul li{margin:3px 0}
+.plink{font:500 13px var(--mono);margin-top:12px}
+.ccard .cimg{width:100%;height:auto!important;border-radius:12px;margin:6px 0 12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+
+/* journey map */
+.maplegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px 0 22px}
+.maplegend button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:500 13.5px var(--sans);cursor:pointer}
+.maplegend button[aria-pressed=false]{opacity:.4}
+.maplegend i{width:9px;height:9px;border-radius:50%}
+.mapbox{position:relative;border-radius:28px;border:1px solid var(--line);background:radial-gradient(ellipse at 60% 40%,rgba(77,163,255,.08),transparent 60%),#07080c;padding:clamp(10px,3vw,36px);overflow:hidden}
+.mapbg,.mapov{display:block;width:100%;height:auto!important}
+.mapbg{opacity:.55;filter:hue-rotate(170deg) saturate(.6) brightness(1.4)}
+.mapov{position:absolute;inset:clamp(10px,3vw,36px);width:calc(100% - 2*clamp(10px,3vw,36px))}
+.arc{fill:none;stroke-width:.45;stroke-dasharray:2 1.4;opacity:.7;animation:dash 6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-34}}
+.mpin{cursor:pointer;outline:none}
+.mpin .pulse{opacity:.35;transform-origin:center;animation:pp 2.4s ease-out infinite}
+@keyframes pp{0%{transform:scale(.6);opacity:.6}100%{transform:scale(2.4);opacity:0}}
+.mpin:hover circle:nth-child(2),.mpin.on circle:nth-child(2),.mpin:focus-visible circle:nth-child(2){r:2.4}
+.mapov .off{display:none}
+.mapcard{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);width:min(380px,calc(100% - 32px));padding:20px 22px;border-radius:20px;background:rgba(12,13,18,.9);backdrop-filter:blur(14px);border:1px solid var(--line2);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none}
+.mapcard.in{opacity:1;transform:none;pointer-events:auto}
+.mapcard b{display:block;font:700 19px var(--disp);letter-spacing:-.02em}
+.mapcard small{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.mapcard ul{margin:10px 0 0;padding-left:18px;color:#d2d2d7;font-size:14.5px}
+.mapcard li{margin:4px 0}
+@media(max-width:760px){.mapcard{position:static;width:auto;margin-top:14px}.mapbox{padding:10px}.mapov{inset:10px;width:calc(100% - 20px)}}
+
+/* techie AI background */
+#techbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:.9}
+body{background:#000}
+body::after{content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(77,163,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(77,163,255,.035) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+
+.mapbox{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:center}
+.mapinner{position:relative}
+.mapov{inset:0!important;width:100%!important}
+.mapcard{position:static!important;width:auto!important;opacity:1;transform:none;pointer-events:auto}
+@media(max-width:900px){.mapbox{grid-template-columns:1fr}}
+
+.mpin .pulse{transform-box:fill-box;transform-origin:center}
+.mpin .dot{filter:drop-shadow(0 0 2px currentColor)}
+.mpin:hover .dot,.mpin.on .dot,.mpin:focus-visible .dot{r:3.2}
+.arc{stroke-width:.6;opacity:.85}
+.mapbg{opacity:.8;filter:brightness(1.6) saturate(.4)}

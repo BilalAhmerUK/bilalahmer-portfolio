@@ -19,7 +19,7 @@ const CH = [
   { id: 'architect', n: 'The Architect', place: 'ADGM, Abu Dhabi', yr: '2023 – 2025', s: 'Built the ADGM website and five subsites from scratch, hundreds of reusable components, then led the Sitecore to Optimizely migration.', side: -1 },
   { id: 'voice', n: 'The Voice', place: 'Stages across Pakistan', yr: '2023 – 2026', s: 'GDSC Punjab University, NED AI Club, Tech Titans, HHS AI Spark: talks on AI, careers and shipping real products.', side: 1 },
   { id: 'leader', n: 'The Team Lead', place: 'Glidesk UK', yr: '2025 – now', s: 'Today: Team Lead at Glidesk UK, leading the frontend and backend engineers of the web and app teams on the HR, payroll, finance and facial-recognition attendance platform.', side: -1 },
-  { id: 'legend', n: 'The Legend', place: 'Times Square, New York', yr: 'Twice', s: 'The only Pakistani, and the youngest mentor, featured twice by Topmate on a Times Square billboard. Top 1% mentor worldwide.', side: 0 },
+  { id: 'legend', img: 'assets/trailer/t-tsq.webp', n: 'The Legend', place: 'Times Square, New York', yr: 'Twice', s: 'The only Pakistani, and the youngest mentor, featured twice by Topmate on a Times Square billboard. Top 1% mentor worldwide.', side: 0 },
   { id: 'traveller', n: 'The Traveller', place: 'Baku, Azerbaijan', yr: 'Side quest', s: 'The Flame Towers burn every night over the Caspian. New cities reset how I think about problems.', side: 1 },
   { id: 'founder', n: 'After Hours', place: 'SayabiDevs launch pad', yr: '2027', s: 'After hours, my own ideas take off at SayabiDevs, my independent studio: small AI tools like MeetingMind, then SocietyOS, ServeOS and RentOS. Want a seat on the rocket?', side: 0, boss: 1 },
 ];
@@ -142,6 +142,51 @@ const trails = [];
     g.position.set(away ? -2.4 : 2.4, 0, rnd(30, END - 60)); g.userData.v = away ? -rnd(14, 24) : rnd(16, 28); scene.add(g); trails.push(g);
   }
 }
+
+/* ---------- recommendation billboards ---------- */
+{
+  const RECS = [
+    ['bilal-athar', 'Bilal Athar', 'Full Stack App Developer', 'As a Technical Lead, he consistently demonstrates strong technical expertise and the ability to guide the team through complex challenges.'],
+    ['ahsan-raza', 'Ahsan Raza', 'Backend Developer · Optimizely', 'He consistently delivered clean, efficient .NET code. A valuable asset to any development team!'],
+    ['parshant-haryani', 'Parshant Haryani', 'Certified Optimizely Developer', 'One of the most dependable and technically gifted professionals I’ve worked with.'],
+    ['laiba-zubair', 'Laiba Zubair', 'Data Engineer, PSW', 'His dedication to his craft is nothing short of inspiring.'],
+    ['hassan-arif', 'Hassan Arif', 'Software Engineer', 'He always guided and motivated me and other fellows to bring out our best.'],
+    ['khubaib-alam', 'Khubaib Alam', 'Senior Software Engineer', 'I highly recommend Bilal and would love to work together again. He is amazing at his job!'],
+    ['tahreem-fatima', 'Tahreem Fatima', 'Chevening Scholar ’25–26', 'A great team leader with ultimate communication, interpersonal and leadership skills.'],
+    ['fouzan-asif', 'Fouzan Asif', 'Software Engineer', 'Bilal is one of the best leaders out there in the world.'],
+    ['virkha-kumari', 'Virkha Kumari', 'Research Engineer, Computer Vision', 'His ability to push us to reach our full potential has always inspired me.'],
+    ['usama-butt', 'Muhammad Usama Butt', 'Senior Software Engineer', 'He is an amazing person, professionally and personally.'],
+    ['mohammad-saad', 'Mohammad Saad Khan', 'Business Analyst', 'He has the special ability to always come out on top in everything he does.'],
+    ['neha-khan', 'Neha Khan', 'AI Engineer, Motive', 'His assistance definitely made a huge impact on our success.'],
+    ['azain-adam', 'Azain Adam', 'Software Engineer II, ChargeUp', 'Bilal has exceptional talents. I enjoyed working under his supervision.'],
+    ['bilal-bazmi', 'Bilal Bazmi', 'Performance Marketing & Growth', 'He is very friendly and ready to hear all unique ideas.'],
+    ['mahd-rajput', 'Mahd Rajput', 'Co-Founder & CEO, AgentOX Labs', 'I learn alot of things from him.'],
+    ['baqar-ali', 'Syed Baqar Ali', 'SDE, Securiti.ai', 'He is extremely dedicated to his work. He is laser focused.'],
+  ];
+  const wrap = (g, text, x, y, maxW, lh) => { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); line = w; y += lh; } else line = t; } g.fillText(line, x, y); };
+  RECS.forEach(([slug, name, role, quote], i) => {
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const g = cv.getContext('2d');
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const draw = img => {
+      const gr = g.createLinearGradient(0, 0, 1024, 512); gr.addColorStop(0, '#101521'); gr.addColorStop(1, '#1b1030'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
+      g.strokeStyle = 'rgba(255,138,76,.8)'; g.lineWidth = 6; g.strokeRect(3, 3, 1018, 506);
+      g.fillStyle = '#ff8a4c'; g.font = '700 30px "JetBrains Mono", monospace'; g.fillText('LINKEDIN RECOMMENDATION', 60, 78);
+      g.fillStyle = '#fff'; g.font = '600 46px Inter, Arial'; wrap(g, '“' + quote + '”', 60, 160, 900, 60);
+      if (img) { g.save(); g.beginPath(); g.arc(120, 420, 56, 0, Math.PI * 2); g.clip(); g.drawImage(img, 64, 364, 112, 112); g.restore(); }
+      g.fillStyle = '#fff'; g.font = '700 38px Inter, Arial'; g.fillText(name, 200, 412); g.fillStyle = '#a1a1a6'; g.font = '500 28px Inter, Arial'; g.fillText(role, 200, 454);
+      t.needsUpdate = true;
+    };
+    draw(null); const im = new Image(); im.onload = () => draw(im); im.src = `assets/recs/${slug}.webp`;
+    const side = i % 2 ? 1 : -1, gap = Math.floor(i / 2);
+    const z = gap == 0 ? -40 : -(gap * 90) - 45;
+    const bb = new THREE.Group();
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+    face.position.y = 9; bb.add(face);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(12.4, 6.4, .3), new THREE.MeshStandardMaterial({ color: 0x15171c, metalness: .7, roughness: .4 })); back.position.set(0, 9, -.2); bb.add(back);
+    [-4.5, 4.5].forEach(x => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, 6, 8), new THREE.MeshStandardMaterial({ color: 0x2a2d33, metalness: .8, roughness: .3 })); p.position.set(x, 3, -.3); bb.add(p); });
+    bb.position.set(side * 12.5, 0, z + (side > 0 ? -18 : 0)); bb.rotation.y = -side * .42; scene.add(bb);
+  });
+}
 /* ================= landmarks ================= */
 const anim = [];
 const at = (ch, obj, x = 0, y = 0, dz = 0) => { obj.position.set(x, y, ch.z + dz); scene.add(obj); return obj; };
@@ -212,11 +257,11 @@ const lathe = (pts, mat) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, 
   const c = CH[5];
   const statT = (lines, bg1, bg2) => canvasTex(1024, 640, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, bg1); gr.addColorStop(1, bg2); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.fillStyle = '#fff'; lines.forEach(([t, s, y]) => { g.font = `bold ${s}px "Space Grotesk", Arial`; g.fillText(t, w / 2, y); }); });
   const boards = [
-    [panel(tex('assets/img/times-square.webp'), 30, 17, 0xff4fd8), -17, 16, -4, .55],
-    [panel(statT([['THE ONLY PAKISTANI', 84, 200], ['& THE YOUNGEST MENTOR', 70, 310], ['FEATURED TWICE', 92, 440], ['BY TOPMATE · TIMES SQUARE', 44, 540]], '#ff2fb3', '#5b2bff'), 22, 13.75, 0x22e3ff), 17, 14, 2, -.55],
+    [panel(tex('assets/trailer/t-tsq.webp'), 38, 21.375, 0xff4fd8), 0, 21, -38, 0],
+    [panel(statT([['THE ONLY PAKISTANI', 84, 200], ['& THE YOUNGEST MENTOR', 70, 310], ['FEATURED TWICE', 92, 440], ['BY TOPMATE · TIMES SQUARE', 44, 540]], '#ff2fb3', '#5b2bff'), 18, 11.25, 0x22e3ff), 17, 12, 2, -.55],
     [panel(tex('assets/fame/f33-s.webp'), 14, 7.4, 0x3dff8a), 16, 30, -10, -.5],
     [panel(statT([['TOP 1%', 170, 260], ['MENTOR WORLDWIDE', 64, 380], ['153 SESSIONS · 5.0 ★', 56, 480]], '#0b2a6b', '#00b3a4'), 16, 10, 0xffd166), -16, 34, -12, .5],
-    [panel(statT([['BILAL AHMER', 120, 300], ['TOP AI & ML EXPERT', 60, 420]], '#ffde00', '#ff7b00'), 14, 8.75, 0xff4fd8), 0, 40, -30, 0],
+    [panel(statT([['BILAL AHMER', 120, 300], ['TOP AI & ML EXPERT', 60, 420]], '#ffde00', '#ff7b00'), 14, 8.75, 0xff4fd8), -17, 16, -4, .55],
   ];
   boards.forEach(([b, x, y, dz, ry]) => { at(c, b, x, y, dz).rotation.y = ry; });
   const blds = new THREE.MeshStandardMaterial({ color: 0x0a0712, emissive: 0xffffff, emissiveMap: windows(300), emissiveIntensity: .45 });
@@ -274,7 +319,7 @@ const showCard = i => {
   card.classList.remove('in');
   if (i < 0) return;
   const c = CH[i];
-  setTimeout(() => { card.innerHTML = `<div class="qch">${c.boss ? 'Final level' : 'Chapter ' + String(i + 1).padStart(2, '0')} · ${c.place} · ${c.yr}</div><h2>${c.n}</h2><p>${c.s}</p>${c.boss ? '<div class="row"><a class="btn pri sm" href="#contact">Board the rocket</a><a class="btn sm" href="#lab">See the roadmap</a></div>' : ''}`; card.classList.add('in'); }, 160);
+  setTimeout(() => { card.innerHTML = `<div class="qch">${c.boss ? 'Final level' : 'Chapter ' + String(i + 1).padStart(2, '0')} · ${c.place} · ${c.yr}</div><h2>${c.n}</h2>${c.img ? `<img class="cimg" src="${c.img}" alt="${c.place}">` : ''}<p>${c.s}</p>${c.boss ? '<div class="row"><a class="btn pri sm" href="#contact">Board the rocket</a><a class="btn sm" href="#lab">See the roadmap</a></div>' : ''}`; card.classList.add('in'); }, 160);
   say(`${c.n}. ${c.s.split('. ')[0]}.`);
   if (!got.has(c.id)) { got.add(c.id); store.set('ba-city', [...got]); chime(c.boss); addXP(c.boss ? 300 : 100, `Chapter unlocked: ${c.n}`); if (got.size == CH.length) { BA.unlock('quests'); BA.confetti(); } }
 };
@@ -282,14 +327,24 @@ const showCard = i => {
 
 /* ================= narrator ================= */
 let voxOn = store.get('ba-voice', true), VOICE = null;
-const pickVoice = () => { if (!('speechSynthesis' in window)) return; const vs = speechSynthesis.getVoices(); const pref = [/Google UK English Male/i, /Microsoft (Ryan|Guy|Christopher|Andrew|Brian).*Natural/i, /Daniel/i, /Microsoft (George|Ryan)/i, /Google US English/i, /en-GB/i, /en-US/i, /^en/i]; for (const r of pref) { const v = vs.find(v => r.test(v.name) || r.test(v.lang)); if (v) { VOICE = v; return; } } };
+const pickVoice = () => { if (!('speechSynthesis' in window)) return; const vs = speechSynthesis.getVoices(); const pref = [/Microsoft (Andrew|Brian|Christopher|Guy|Ryan|Davis|Eric|Steffan).*(Online|Natural)/i, /Daniel|Arthur|Oliver/i, /Google UK English Male/i, /Microsoft (Ryan|Guy|Christopher|Andrew|Brian).*Natural/i, /Daniel/i, /Microsoft (George|Ryan)/i, /Google US English/i, /en-GB/i, /en-US/i, /^en/i]; for (const r of pref) { const v = vs.find(v => r.test(v.name) || r.test(v.lang)); if (v) { VOICE = v; return; } } };
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 const say = (text, onend, force) => {
   if (!('speechSynthesis' in window) || (!voxOn && !force)) { onend && setTimeout(onend, Math.max(2200, text.length * 62)); return; }
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); if (VOICE) u.voice = VOICE; u.rate = .9; u.pitch = .78; u.volume = 1; let done = false; const fin = () => { if (done) return; done = true; onend && onend(); }; u.onend = fin; u.onerror = fin; setTimeout(fin, 2500 + text.length * 90); speechSynthesis.speak(u); }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); if (VOICE) u.voice = VOICE; u.rate = .84; u.pitch = .62; u.volume = 1; let done = false; const fin = () => { if (done) return; done = true; onend && onend(); }; u.onend = fin; u.onerror = fin; setTimeout(fin, 2500 + text.length * 90); speechSynthesis.speak(u); }
   catch { onend && setTimeout(onend, 2500); }
 };
 const boom = () => { if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(32, t + 1.6); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + 2.2); o.connect(g); g.connect(master); o.start(t); o.stop(t + 2.3); noise(1.4, 3000, 200, .06); };
+
+/* cinematic score for the trailer: low drone, heartbeat, rising swell */
+let SC = null;
+const startScore = () => { if (!AC || SC) return; const t0 = AC.currentTime; const out = AC.createGain(); out.gain.setValueAtTime(.0001, t0); out.gain.exponentialRampToValueAtTime(.5, t0 + 3); out.connect(master);
+  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(300, t0); lp.frequency.linearRampToValueAtTime(2400, t0 + 70); lp.connect(out);
+  const oscs = [36.7, 55, 73.4, 110, 146.8, 220].map((f, i) => { const o = AC.createOscillator(); o.type = i < 2 ? 'sine' : 'sawtooth'; o.frequency.value = f; o.detune.value = (i % 3 - 1) * 9; const g = AC.createGain(); g.gain.value = i < 2 ? .5 : .06; o.connect(g); g.connect(lp); o.start(); return o; });
+  const beat = setInterval(() => { if (!AC) return; const t = AC.currentTime; [0, .28].forEach((d, k) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(k ? 52 : 62, t + d); o.frequency.exponentialRampToValueAtTime(30, t + d + .3); g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(k ? .35 : .5, t + d + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d + .45); o.connect(g); g.connect(master); o.start(t + d); o.stop(t + d + .5); }); }, 1700);
+  SC = { out, oscs, beat }; };
+const stopScore = () => { if (!SC || !AC) return; const t = AC.currentTime; SC.out.gain.cancelScheduledValues(t); SC.out.gain.setValueAtTime(SC.out.gain.value, t); SC.out.gain.exponentialRampToValueAtTime(.0001, t + 2.5); clearInterval(SC.beat); const o = SC.oscs; setTimeout(() => o.forEach(x => { try { x.stop(); } catch {} }), 2700); SC = null; };
+const riser = () => { if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.type = 'sawtooth'; o.frequency.setValueAtTime(80, t); o.frequency.exponentialRampToValueAtTime(900, t + 2.4); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.08, t + 2.2); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6); const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1800; o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + 2.7); };
 const TR = [
   { k: '', t: 'In a world that runs on software…', v: 'In a world that runs on software…' },
   { img: 'assets/trailer/t-fast.webp', k: 'Karachi · 2019', t: 'It started at FAST, in Karachi.', v: 'It started in Karachi, at FAST, with a student who could not stop building.' },
@@ -308,7 +363,7 @@ const trEl = $('#trailer'), tbg = $('#tbg');
 const trScene = () => {
   if (!trOn) return; trIdx++;
   if (trIdx >= TR.length) return endTrailer();
-  const sc = TR[trIdx]; trEl.classList.remove('txt'); tbg.classList.remove('show');
+  const sc = TR[trIdx]; trEl.classList.remove('txt'); tbg.classList.remove('show'); if (TR[trIdx].big) riser();
   setTimeout(() => {
     if (!trOn) return;
     const lg = $('#tlogo'), ti = $('#timg'); lg.hidden = !sc.logo; if (sc.logo) lg.src = sc.img;
@@ -316,14 +371,14 @@ const trScene = () => {
     if (photo) { if (ti.getAttribute('src') != sc.img) { ti.style.visibility = 'hidden'; ti.onload = () => ti.style.visibility = ''; ti.src = sc.img; } tbg.style.backgroundImage = `url(${sc.img})`; } else { tbg.style.backgroundImage = 'none'; }
     void tbg.offsetWidth; if (photo) tbg.classList.add('show');
     $('#tkick').textContent = sc.k; $('#ttitle').textContent = sc.t; $('#ttitle').classList.toggle('big', !!sc.big); $('#tsub').textContent = sc.v;
-    trEl.classList.add('txt'); boom();
+    trEl.classList.add('txt'); boom(); noise(1.2, 2400, 300, .08); if (sc.big) { boom(); setTimeout(boom, 180); }
     say(sc.v, () => setTimeout(trScene, 700), true);
   }, trIdx ? 700 : 300);
 };
 const trPre = []; const preTrailer = () => { if (trPre.length) return; TR.forEach(s => { if (s.img) { const i = new Image(); i.src = s.img; trPre.push(i); } }); };
 $('#playTrailer').addEventListener('pointerenter', preTrailer); setTimeout(preTrailer, 4000);
-const startTrailer = () => { preTrailer(); initAudio(); AC && AC.state == 'suspended' && AC.resume(); trOn = true; trIdx = -1; $('#intro').classList.add('gone'); trEl.hidden = false; requestAnimationFrame(() => trEl.classList.add('on')); trScene(); };
-const endTrailer = () => { trOn = false; try { speechSynthesis.cancel(); } catch {} trEl.classList.remove('on'); setTimeout(() => trEl.hidden = true, 800); enter(); setTimeout(() => say('This is his city. Scroll, and drive through his story.'), 1500); };
+const startTrailer = () => { preTrailer(); setTimeout(startScore, 60); initAudio(); AC && AC.state == 'suspended' && AC.resume(); trOn = true; trIdx = -1; $('#intro').classList.add('gone'); trEl.hidden = false; requestAnimationFrame(() => trEl.classList.add('on')); trScene(); };
+const endTrailer = () => { trOn = false; stopScore(); try { speechSynthesis.cancel(); } catch {} trEl.classList.remove('on'); setTimeout(() => trEl.hidden = true, 800); enter(); setTimeout(() => say('This is his city. Scroll, and drive through his story.'), 1500); };
 $('#playTrailer').onclick = startTrailer; $('#tskip').onclick = endTrailer;
 $('#vox').onclick = () => { voxOn = !voxOn; store.set('ba-voice', voxOn); $('#vox').textContent = voxOn ? 'Voice on' : 'Voice off'; if (!voxOn) try { speechSynthesis.cancel(); } catch {} };
 $('#vox').textContent = voxOn ? 'Voice on' : 'Voice off';
@@ -361,12 +416,12 @@ function loop(now) {
   const lc = near >= 0 ? CH[near] : null;
   if (drop > 0) drop = Math.max(0, drop - dt * (RM ? 3 : .45));
   const dE = drop * drop * (3 - 2 * drop);
-  const sway = Math.sin(t * .5) * .3;
+  const sway = Math.sin(t * .5) * .3, bob = Math.sin(t * 9) * Math.min(.06, speed * .002);
   const mob = W.w < 760;
   const lookX = lc ? lc.side * (mob ? 15 : 9) : 0, lookY = lc ? (lc.boss ? 18 + launchT * 60 : lc.side == 0 ? 20 : 14) : 4;
-  camera.position.set(sway + (lc && !mob ? -lc.side * 1.5 : 0), 3.2 + dE * 70 + (lc ? 1.5 : 0), camZ + dE * 30);
+  camera.position.set(sway + (lc && !mob ? -lc.side * 1.5 : 0), 3.2 + bob + dE * 70 + (lc ? 1.5 : 0), camZ + dE * 30);
   look.lerp(new THREE.Vector3(lookX, lookY - dE * 10, camZ - 40), Math.min(1, dt * 2.5));
-  camera.lookAt(look);
+  camera.lookAt(look); camera.rotateZ(Math.sin(t * .35) * .006 - Math.min(.02, speed * .0004));
   camera.fov = (mob ? 84 : 62) + Math.min(18, speed * .25) + dE * 15; camera.updateProjectionMatrix();
   // orbs
   orbs.forEach(o => { if (!o.visible) return; o.rotation.y = t * 2; o.position.y = 2.6 + Math.sin(t * 2 + o.position.z) * .3; if (entered && Math.abs(o.position.z - camZ) < 2.5) { o.visible = false; ping(); addXP(10); } });

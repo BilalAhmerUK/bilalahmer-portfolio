@@ -313,7 +313,7 @@ const go = h => { $(h)?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 const ACTIONS = [
   ['Go to About', 'section', () => go('#about')], ['Go to SayabiDevs services', 'section', () => go('#sayabidevs')], ['Try the live demos', 'section', () => go('#demos')],
   ['See the 2027 product roadmap', 'section', () => go('#road')], ['Go to Projects and stack', 'section', () => go('#work')], ['Go to Recognition', 'section', () => go('#achievements')],
-  ['Drive through the 3D city', 'play', () => { go('#world'); setTimeout(() => $('#enter')?.click(), 600); }], ['Read recommendations', 'section', () => go('#recs')], ['Open the Hall of Fame', 'section', () => go('#fame')], ['Book a Topmate session', 'link', () => window.open('https://topmate.io/bilalahmer', '_blank')], ['Go to Travel photos', 'section', () => go('#travel')], ['Open the terminal', 'play', () => { go('#play'); setTimeout(() => tin.focus({ preventScroll: true }), 500); }], ['Play Bug Squash', 'play', () => { go('#play'); $('#gstart').click(); }],
+  ['Drive through the 3D city', 'play', () => { go('#world'); setTimeout(() => $('#enter')?.click(), 600); }], ['Open the journey map', 'section', () => go('#map')], ['Read recommendations', 'section', () => go('#recs')], ['Open the Hall of Fame', 'section', () => go('#fame')], ['Book a Topmate session', 'link', () => window.open('https://topmate.io/bilalahmer', '_blank')], ['Go to Travel photos', 'section', () => go('#travel')], ['Open the terminal', 'play', () => { go('#play'); setTimeout(() => tin.focus({ preventScroll: true }), 500); }], ['Play Bug Squash', 'play', () => { go('#play'); $('#gstart').click(); }],
   ['Toggle matrix rain', 'fun', () => toggleMatrix()], ['Throw confetti', 'fun', () => confetti()], ['Show my secrets', 'fun', () => $('#achD').showModal()],
   ['Copy email address', 'contact', () => copyMail()], ['Start a project', 'contact', () => go('#contact')], ['Open resume PDF', 'contact', () => window.open('assets/Bilal_Ahmer_Resume.pdf', '_blank')],
   ['Open LinkedIn', 'link', () => window.open('https://www.linkedin.com/in/bilalahmer/', '_blank')], ['Open GitHub', 'link', () => window.open('https://github.com/BilalAhmerCS', '_blank')],
@@ -369,6 +369,42 @@ new IntersectionObserver(es => document.body.classList.toggle('inworld', es[0].i
     $$('.card,.svc,.tool,.plaques div,.clinks a,.clinks button').forEach(el => { el.classList.add('spot'); el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--sx', e.clientX - r.left + 'px'); el.style.setProperty('--sy', e.clientY - r.top + 'px'); }); });
     if (!RM) $$('.btn').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; }); b.addEventListener('pointerleave', () => b.style.transform = ''); });
   }
+}
+
+/* ---------- journey map ---------- */
+if ($('#mapData')) {
+  const D = JSON.parse($('#mapData').textContent), card = $('#mapCard'), pins = $$('.mpin');
+  const show = id => { const d = D[id]; pins.forEach(p => p.classList.toggle('on', p.dataset.id == id)); card.innerHTML = `<small style="color:${d.col}">${esc(d.c)}</small><b>${esc(d.n)}</b><ul>${d.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`; card.classList.add('in'); };
+  pins.forEach(p => { p.addEventListener('click', () => show(p.dataset.id)); p.addEventListener('mouseenter', () => show(p.dataset.id)); p.addEventListener('keydown', e => { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); show(p.dataset.id); } }); });
+  show('khi');
+  $$('#mapLegend button').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') != 'true'; b.setAttribute('aria-pressed', on); $$('.mapov .c-' + b.dataset.c).forEach(el => el.classList.toggle('off', !on)); });
+}
+
+/* ---------- techie AI background: neural net + code streams ---------- */
+{
+  const cv = $('#techbg'), g = cv.getContext('2d'); let W, H, dpr, nodes = [], streams = [], raf;
+  const GLYPHS = ['async', 'await', 'var', '=>', '{ }', 'LINQ', 'C#', '.NET', 'SELECT', 'JOIN', 'GPT', 'LLM', 'RAG', 'agent()', 'Task<T>', '0x1F', '01', '10', 'λ', '∑', 'embed', 'token', 'api/v2', 'git', 'npm', 'dotnet run'];
+  const init = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(90, W * H / 16000));
+    nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, r: Math.random() * 1.4 + .6, p: Math.random() * 6.28 }));
+    streams = Array.from({ length: Math.round(W / 140) }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .25 + Math.random() * .5, t: GLYPHS[Math.random() * GLYPHS.length | 0], a: .05 + Math.random() * .08 }));
+  };
+  let mx = -999, my = -999; addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  const frame = t => {
+    g.clearRect(0, 0, W, H);
+    g.font = '12px "JetBrains Mono", monospace';
+    streams.forEach(s => { s.y += s.v; if (s.y > H + 20) { s.y = -20; s.x = Math.random() * W; s.t = GLYPHS[Math.random() * GLYPHS.length | 0]; } g.fillStyle = `rgba(124,196,255,${s.a})`; g.fillText(s.t, s.x, s.y); });
+    for (let i = 0; i < nodes.length; i++) { const a = nodes[i]; a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1;
+      for (let k = i + 1; k < nodes.length; k++) { const b = nodes[k], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy; if (d < 16000) { const o = (1 - d / 16000) * .16; g.strokeStyle = `rgba(169,140,255,${o})`; g.lineWidth = .6; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }
+      const md = (a.x - mx) ** 2 + (a.y - my) ** 2; if (md < 30000) { g.strokeStyle = `rgba(255,138,76,${(1 - md / 30000) * .35})`; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(mx, my); g.stroke(); }
+      const pulse = .5 + Math.sin(t / 900 + a.p) * .5; g.fillStyle = `rgba(160,200,255,${.25 + pulse * .35})`; g.beginPath(); g.arc(a.x, a.y, a.r, 0, 6.283); g.fill(); }
+    raf = requestAnimationFrame(frame);
+  };
+  init(); addEventListener('resize', init);
+  if (RM) { frame(0); cancelAnimationFrame(raf); } else raf = requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (!RM) raf = requestAnimationFrame(frame); });
+  new IntersectionObserver(es => { cv.style.opacity = es[0].isIntersecting ? '0' : '.9'; }, { rootMargin: '-40% 0px -40% 0px' }).observe($('#world'));
 }
 console.log('%c Hey, fellow dev 👋 ', 'background:#ff6a3d;color:#1a0b05;font-weight:700;padding:4px 8px;border-radius:4px', '\nYou opened the console, so you are my kind of person. Try ↑↑↓↓←→←→BA on the page, or press Ctrl+K.\n' + EMAIL);
 }
