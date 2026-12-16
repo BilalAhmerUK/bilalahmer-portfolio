@@ -1,12 +1,12 @@
 :root{
   color-scheme:dark;
-  --bg:#0b1416;--bg2:#0f1b1e;--card:#122226;--line:#1f3539;--line2:#2b474c;
-  --ink:#eef3f1;--mute:#9fb2b1;--dim:#6f8786;
+  --bg:#07090f;--bg2:#0b0e16;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+  --ink:#f4f6fb;--mute:#a3abbd;--dim:#6c7488;
   --flame:#ff6a3d;--sky:#7cc4ff;--mint:#7ee0b0;
   --r:16px;--max:1240px;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --disp:"Space Grotesk",Inter,system-ui,sans-serif;
+  --disp:"Inter Tight",Inter,system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -433,7 +433,7 @@ img.lg{display:inline-block;width:24px;height:24px;border-radius:6px;vertical-al
 .qlog button.ok i{background:#ffd166;color:#2a1c00}.qlog button.ok span{color:#ffd166}
 .qlog button.lock{opacity:.55}
 .hhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:13px var(--mono);color:#8fb0b8;white-space:nowrap}
-.hexit{position:absolute;right:clamp(12px,3vw,32px);bottom:20px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(2,10,14,.72);color:#dfeaea;font:600 14px var(--sans);cursor:pointer}
+.hexit{position:absolute;left:clamp(12px,3vw,32px);bottom:20px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(2,10,14,.72);color:#dfeaea;font:600 14px var(--sans);cursor:pointer}
 .quest{position:absolute;z-index:4;right:clamp(12px,4vw,56px);top:50%;width:min(420px,calc(100% - 24px));transform:translate(30px,-50%);opacity:0;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);padding:22px;border-radius:22px;background:linear-gradient(160deg,rgba(18,34,38,.92),rgba(5,14,18,.92));border:1px solid rgba(255,209,102,.35);box-shadow:0 0 0 1px rgba(255,255,255,.03),0 40px 80px -30px #000,0 0 60px -20px rgba(255,106,61,.4);backdrop-filter:blur(12px)}
 .quest.in{opacity:1;transform:translate(0,-50%)}
 .quest .qch{font:600 12.5px var(--mono);color:#ffd166}
@@ -489,3 +489,44 @@ body.inworld .xp{opacity:0;pointer-events:none}.xp{transition:opacity .4s}
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 .city .intro{background:radial-gradient(ellipse at center,rgba(9,4,24,.15),rgba(9,4,24,.8) 70%)}
 @media(max-width:760px){.chap{display:none}.ccard{bottom:64px;left:12px;right:12px;width:auto;padding:16px}.ccard p{font-size:14.5px}.city .hhint{bottom:24px}.city .hexit{display:none}}
+
+/* ===== v5: modern refresh ===== */
+body::before{background:radial-gradient(700px circle at var(--mx,70%) var(--my,10%),rgba(124,140,255,.06),transparent 60%),radial-gradient(1200px 600px at 85% -10%,rgba(255,106,61,.08),transparent 60%),radial-gradient(1000px 700px at -10% 30%,rgba(80,120,255,.07),transparent 60%)}
+body::after{display:none}
+h1,h2,h3{letter-spacing:-.028em;font-weight:700}h3{letter-spacing:-.015em}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.02}
+section h2{background:linear-gradient(180deg,#fff 30%,#9aa3b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font:500 13px var(--sans);color:var(--ink);padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line2);gap:8px;margin-bottom:18px}
+.kicker::before{width:6px;height:6px;border-radius:50%;transform:none;background:var(--flame);box-shadow:0 0 10px var(--flame)}
+.card,.tool,.svc,.layers div,.stack div,.col,.node,.frame,.plaques div,.quote,.clinks a,.clinks button,.stage,.term,.mstats,.stats{backdrop-filter:blur(14px)}
+.card,.tool,.frame,.plaques div,.clinks a,.clinks button{border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 40px -30px #000}
+.svc:hover,.tool:hover,.frame:hover,.clinks a:hover,.clinks button:hover{border-color:rgba(255,255,255,.25);transform:translateY(-3px)}
+.svc .ico{background:linear-gradient(135deg,rgba(255,106,61,.25),rgba(255,106,61,.05));border:1px solid rgba(255,106,61,.3)}
+.btn{border-radius:999px;background:rgba(255,255,255,.06);border-color:var(--line2);backdrop-filter:blur(10px)}
+.btn.pri{background:linear-gradient(135deg,#ff7a45,#ff4f6d);border:0;color:#fff;box-shadow:0 10px 30px -10px rgba(255,90,80,.6)}
+.btn.pri:hover{filter:brightness(1.08);background:linear-gradient(135deg,#ff7a45,#ff4f6d)}
+header.nav{background:rgba(7,9,15,.6);border-bottom-color:var(--line)}
+.logo b{border-radius:12px;background:linear-gradient(135deg,#ff7a45,#ff4f6d);color:#fff}
+.stats,.mstats{border-radius:24px;background:var(--line)}
+.stats div,.mstats div{background:rgba(7,9,15,.85)}
+.stats b,.mstats b{font-weight:800;letter-spacing:-.04em}
+.hero h1{font-weight:800;letter-spacing:-.05em}
+.win{border-radius:28px;transform:none}
+.code{border-radius:18px;background:rgba(10,12,20,.85);backdrop-filter:blur(12px)}
+.tag{border-radius:999px;background:rgba(255,255,255,.04)}
+.plaques div{background:linear-gradient(160deg,rgba(255,209,102,.10),rgba(255,255,255,.02));border-color:rgba(255,209,102,.25)}
+.frame.gold{background:linear-gradient(160deg,rgba(255,209,102,.12),rgba(255,255,255,.02));border-color:rgba(255,209,102,.35)}
+.founder{background:radial-gradient(900px 400px at 80% 0,rgba(255,106,61,.08),transparent 70%)}
+.mentor{background:radial-gradient(900px 400px at 20% 0,rgba(124,140,255,.08),transparent 70%)}
+.marquee{background:transparent}
+.road div,.layers div{border-radius:14px;background:rgba(255,255,255,.03)}
+.term{border-radius:20px}
+.iname{font-weight:800;letter-spacing:-.05em;text-shadow:0 0 60px rgba(255,140,90,.35)}
+.ccard{background:linear-gradient(180deg,rgba(20,24,38,.72),rgba(8,10,18,.72));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 80px -30px #000;backdrop-filter:blur(20px) saturate(1.4)}
+.ccard .qch{color:#ffb38a}
+.city .htop{background:rgba(12,14,24,.6);border-color:rgba(255,255,255,.14);backdrop-filter:blur(16px)}
+.chap i{background:rgba(12,14,24,.6);border-color:rgba(255,255,255,.2)}
+.chap button.ok i{background:#fff;border-color:#fff;color:#111;box-shadow:0 0 14px rgba(255,255,255,.6)}
+.chap button span{background:rgba(12,14,24,.8);border-color:rgba(255,255,255,.15)}
+.world.city,.city .intro{background:#060a14}
+.city .intro{background:radial-gradient(ellipse at center,rgba(6,10,20,.1),rgba(6,10,20,.75) 70%)}
