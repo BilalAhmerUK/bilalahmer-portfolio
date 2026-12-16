@@ -17,7 +17,9 @@ const SECRETS = [
   ['agent', 'Talked to the bot', 'Chatted with the AI support agent'],
   ['crm', 'Closer', 'Moved a lead to Won'],
   ['flow', 'Automator', 'Ran the workflow demo'],
-  ['globe', 'Globetrotter', 'Spun the globe'],
+  ['globe', 'Globetrotter', 'Asked where to travel next'],
+  ['pilot', 'Frequent flyer', 'Flew the whole journey map'],
+  ['fame', 'Museum visitor', 'Inspected 5 items on the wall of fame'],
   ['konami', 'Old school', 'Entered the Konami code'],
 ];
 let got = new Set(store.get('ba-secrets', []));
@@ -170,19 +172,119 @@ const cats = { all: 'All', ai: 'AI', biz: 'Business', dev: 'Developer' };
 $('#toolFilter').innerHTML = Object.entries(cats).map(([k, v], i) => `<button aria-pressed="${!i}" data-c="${k}">${v}</button>`).join('');
 $$('#toolFilter button').forEach(b => b.onclick = () => { $$('#toolFilter button').forEach(x => x.setAttribute('aria-pressed', x == b)); $$('.tool').forEach(t => t.hidden = b.dataset.c != 'all' && t.dataset.cat != b.dataset.c); });
 
-/* ---------- travel map ---------- */
-const PLACES = [
-  ['Karachi, Pakistan', 24.86, 67.0, 'var(--flame)', 'Home base. Where I studied at FAST, started at Ovrlod, and now lead the Glidesk team every day.'],
-  ['Baku, Azerbaijan', 40.41, 49.87, 'var(--mint)', 'Flame Towers, the Caspian promenade and the old city. The photo on this site was taken at the Highland Park viewpoint.'],
-  ['London, United Kingdom', 51.5, -0.12, 'var(--sky)', 'Glidesk UK. I lead its Pakistan engineering team remotely and present progress to the UK client.'],
-  ['Abu Dhabi, UAE', 24.45, 54.38, 'var(--sky)', 'ADGM and Nema Holding. Two years building and migrating enterprise CMS platforms for UAE clients.'],
-  ['New York, USA', 40.76, -73.99, '#d7a6ff', 'Times Square. Featured twice on a billboard by Topmate as one of its top mentors worldwide.'],
-  ['Stanford, USA', 37.43, -122.17, '#d7a6ff', 'Selected for Stanford University Ignite in 2023.'],
-  ['Lahore, Pakistan', 31.55, 74.34, '#d7a6ff', 'Guest speaker for Punjab University GDSC. Also won the NUTEC Peshawar data analytics competition up north in 2023.'],
+/* ---------- journey: fly across the map ---------- */
+{
+const STOPS = [
+  { x: 237, y: 55.1, lab: 'Karachi', yr: '2019 · Karachi', t: 'Where it starts', b: 'BS Computer Science at FAST NUCES. SayabiDevs is born in the class of 2019, and the university features it as a startup from FAST.', img: 'assets/img/fast-sayabidevs.webp', logo: 'assets/img/sayabidevs-logo.webp', c: '#ff6a3d' },
+  { x: 96, y: 39.2, lab: 'New York', yr: '2023 · remote', t: 'JPMorgan Chase', b: 'Software engineering intern. Built an interface on a live stock price feed and visual data displays for traders.', img: 'assets/fame/f53-s.webp', c: '#7cc4ff' },
+  { x: 224.4, y: 55.6, lab: 'Abu Dhabi', yr: '2023 – 2025', t: 'ADGM and five subsites', b: 'Built the ADGM website and its five subsites from scratch, then led the move from Sitecore to Optimizely. Picked up the Optimizely certification on the way.', img: 'assets/fame/f38-s.webp', c: '#7cc4ff' },
+  { x: 244.2, y: 47.8, lab: 'On stage', yr: '2023 – 2026', t: 'On stage across Pakistan', b: 'GDSC Punjab University, NED AI Club, Tech Titans, HHS AI Spark and more: talks on AI, careers and shipping real products.', img: 'assets/img/hhs-stage.webp', c: '#d7a6ff' },
+  { x: 169.9, y: 28.5, lab: 'London', yr: '2025 – now', t: 'Team Lead at Glidesk UK', b: 'Leading a 10-engineer team on HR, payroll, finance and time tracking with facial-recognition attendance, and running the client relationship.', logo: 'assets/img/glidesk-logo.webp', c: '#7cc4ff' },
+  { x: 96, y: 39.2, lab: 'Times Square', yr: 'Twice', t: 'Up on a Times Square billboard', b: 'Back to New York, this time in lights. Topmate featured me twice as one of its top mentors worldwide.', img: 'assets/img/times-square.webp', c: '#d7a6ff' },
+  { x: 219.9, y: 39.6, lab: 'Baku', yr: 'Love to travel', t: 'Baku, Azerbaijan', b: 'Flame Towers, the Caspian and the stone lanes of the Old City. The photo at the top of this site was taken here.', img: 'assets/img/travel-baku-old-city.webp', c: '#7ee0b0' },
+  { x: 237, y: 55.1, lab: '2027', yr: 'Next stop · 2027', t: 'SayabiDevs at full speed', b: 'MeetingMind in January, SocietyOS pilots, then ServeOS and RentOS. Building something? Hop on.', logo: 'assets/img/sayabidevs-logo.webp', c: '#ff6a3d', cta: 1 },
 ];
-$('#pins').innerHTML = PLACES.map((p, i) => `<button class="pin" style="--c:${p[3]};left:${(p[2] + 170) / 360 * 100}%;top:${(80 - p[1]) / 136 * 100}%" data-i="${i}" aria-label="${p[0]}"></button>`).join('');
-const showPlace = i => { const p = PLACES[i]; $$('.pin').forEach(x => x.classList.toggle('sel', x.dataset.i == i)); $('#place').innerHTML = `<b>${p[0]}</b><p>${p[4]}</p>`; };
-$$('.pin').forEach(b => b.onclick = () => showPlace(+b.dataset.i));
+const N = STOPS.length, NS = 'http://www.w3.org/2000/svg';
+const sec = $('#journey'), svg = $('#jmap'), trail = $('#jpath'), ghost = $('#jghost'), plane = $('#jplane'), halo = $('#jhalo');
+sec.style.height = (N * 80 + 20) + 'vh';
+const legs = []; let d = `M${STOPS[0].x} ${STOPS[0].y}`;
+for (let i = 0; i < N - 1; i++) {
+  const a = STOPS[i], b = STOPS[i + 1], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 1;
+  const cx = (a.x + b.x) / 2 + dy / dist * -dist * .0, cy = (a.y + b.y) / 2 - Math.max(6, dist * .32);
+  const seg = `Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x} ${b.y}`; d += seg;
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', `M${a.x} ${a.y}${seg}`); p.setAttribute('fill', 'none'); svg.append(p); legs.push({ p, len: p.getTotalLength() });
+}
+trail.setAttribute('d', d); ghost.setAttribute('d', d);
+const cum = [0]; legs.forEach((l, i) => cum.push(cum[i] + l.len)); const TOT = cum[N - 1];
+trail.style.strokeDasharray = TOT; trail.style.strokeDashoffset = TOT;
+const LBL = { 'Abu Dhabi': [-2.4, 4.6, 'end'], 'Karachi': [2.4, 4.2, 'start'], 'On stage': [2.4, -2, 'start'], 'Times Square': [2.4, 5, 'start'], 'Baku': [-2.4, -2, 'end'] };
+$('#jstops').innerHTML = STOPS.map((s, i) => { if (i == N - 1) return ''; const [dx, dy, an] = LBL[s.lab] || [2.4, -2, 'start']; return `<g data-x="${s.x}" data-y="${s.y}" style="--c:${s.c}">${i == 5 ? '' : '<circle class="p" r="2.2"/>'}<circle r="${i == 5 ? .7 : 1.1}" fill="${s.c}"/><text x="${dx}" y="${dy}" text-anchor="${an}">${s.lab}</text></g>`; }).join('');
+const marks = $$('#jstops g');
+$('#jdots').innerHTML = STOPS.map((s, i) => `<button role="tab" aria-label="${s.lab}" data-i="${i}"></button>`).join('');
+const card = $('#jcard'); let shown = -1;
+const drawCard = i => {
+  if (i == shown) return; shown = i; const s = STOPS[i];
+  card.classList.add('out');
+  setTimeout(() => {
+    card.innerHTML = `<div class="yr">${String(i + 1).padStart(2, '0')}/${N} · ${s.yr}</div><h3>${s.logo ? `<img src="${s.logo}" alt="" width="34" height="34">` : ''}${s.t}</h3><p>${s.b}</p>${s.img ? `<div class="ph"><img src="${s.img}" alt="${s.t}" loading="lazy"></div>` : ''}${s.cta ? '<div class="row" style="margin-top:14px"><a class="btn pri sm" href="#contact">Start a project</a><a class="btn sm" href="#lab">See the roadmap</a></div>' : ''}`;
+    card.classList.remove('out');
+  }, shown < 0 ? 0 : 180);
+  $$('#jdots button').forEach((b, k) => { b.classList.toggle('on', k == i); b.classList.toggle('past', k < i); b.setAttribute('aria-selected', k == i); });
+};
+const ease = f => f < .22 ? 0 : f > .78 ? 1 : (t => t * t * (3 - 2 * t))((f - .22) / .56);
+let raf = 0, done = false;
+const range = () => { const r = sec.getBoundingClientRect(); return { top: r.top + scrollY, span: Math.max(1, sec.offsetHeight - innerHeight + 64) }; };
+const frame = () => {
+  raf = 0; const { top, span } = range();
+  const pr = Math.min(1, Math.max(0, (scrollY + 64 - top) / span)), raw = pr * (N - 1);
+  let leg = Math.min(N - 2, Math.floor(raw)), f = ease(raw - leg); if (raw >= N - 1) { leg = N - 2; f = 1; }
+  const L = legs[leg], pt = L.p.getPointAtLength(f * L.len), pt2 = L.p.getPointAtLength(Math.min(L.len, f * L.len + .6)), pt0 = L.p.getPointAtLength(Math.max(0, f * L.len - .6));
+  const ang = Math.atan2(pt2.y - pt0.y, pt2.x - pt0.x) * 180 / Math.PI;
+    trail.style.strokeDashoffset = TOT - (cum[leg] + f * L.len);
+  const W = svg.clientWidth || 1, H = svg.clientHeight || 1, A = W / H, mobile = W < 700;
+  const s = (mobile ? 95 : 130) + 120 * Math.sin(Math.PI * f);
+  let vw, vh; if (A >= 1) { vw = s; vh = s / A; } else { vh = s * .75; vw = vh * A; }
+  const cx = pt.x - (mobile ? 0 : vw * .2), cy = pt.y + (mobile ? vh * .18 : 0);
+  const K = (mobile ? 13 : 17) * vw / (3.6 * W);
+  marks.forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${K.toFixed(3)})`));
+  plane.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${ang}) scale(${(K * 1.6 * (1 + Math.sin(Math.PI * f) * .4)).toFixed(3)})`);
+  halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y); halo.setAttribute('r', 9 * K);
+  trail.style.strokeWidth = .9 * K; ghost.style.strokeWidth = .5 * K;
+  svg.setAttribute('viewBox', `${(cx - vw / 2).toFixed(2)} ${(cy - vh / 2).toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
+  drawCard(Math.round(leg + f));
+  if (raw >= N - 1.02 && !done) { done = true; unlock('pilot'); }
+};
+const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
+addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+const goStop = i => { i = Math.max(0, Math.min(N - 1, i)); const { top, span } = range(); scrollTo({ top: top - 64 + span * i / (N - 1) + 2, behavior: RM ? 'auto' : 'smooth' }); };
+$$('#jdots button').forEach(b => b.onclick = () => goStop(+b.dataset.i));
+$('#jprev').onclick = () => goStop(shown - 1); $('#jnext').onclick = () => goStop(shown + 1);
+const inView = () => { const r = sec.getBoundingClientRect(); return r.top < 80 && r.bottom > innerHeight; };
+addEventListener('keydown', e => { if (!inView() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector('dialog[open]')) return; if (e.key == 'ArrowRight') { e.preventDefault(); goStop(shown + 1); } if (e.key == 'ArrowLeft') { e.preventDefault(); goStop(shown - 1); } });
+let auto = 0;
+const stopAuto = () => { if (auto) { cancelAnimationFrame(auto); auto = 0; $('#jauto').textContent = 'Autopilot'; } };
+$('#jauto').onclick = () => {
+  if (auto) return stopAuto();
+  const { top, span } = range(); let from = scrollY, to = top - 64 + span; if (to - from < 40) { scrollTo(0, top - 64); from = top - 64; }
+  const dur = Math.max(4000, (to - from) / span * (N - 1) * 2600), t0 = performance.now(); $('#jauto').textContent = 'Stop';
+  const step = now => { const k = Math.min(1, (now - t0) / dur); scrollTo(0, from + (to - from) * k); if (k < 1) auto = requestAnimationFrame(step); else stopAuto(); };
+  auto = requestAnimationFrame(step);
+};
+['wheel', 'touchstart'].forEach(ev => addEventListener(ev, stopAuto, { passive: true }));
+}
+
+/* ---------- hall of fame ---------- */
+{
+const frames = $$('.frame'), FC = { all: 'All', recognition: 'Recognition', certification: 'Certifications', speaking: 'Speaking', course: 'Courses', competition: 'Competitions' };
+$('#fameFilter').innerHTML = Object.entries(FC).map(([k, v], i) => `<button aria-pressed="${!i}" data-c="${k}">${v} <span class="note">${k == 'all' ? frames.length : frames.filter(f => f.dataset.c == k).length}</span></button>`).join('');
+$$('#fameFilter button').forEach(b => b.onclick = () => { $$('#fameFilter button').forEach(x => x.setAttribute('aria-pressed', x == b)); frames.forEach(f => f.hidden = b.dataset.c != 'all' && f.dataset.c != b.dataset.c); });
+if (!RM && matchMedia('(hover:hover)').matches) frames.forEach(f => {
+  f.onpointermove = e => { const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; f.style.transform = `rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg) translateZ(10px)`; f.style.setProperty('--gx', x * 100 + '%'); f.style.setProperty('--gy', y * 100 + '%'); };
+  f.onpointerleave = () => { f.style.transform = ''; };
+});
+const lb = $('#lb'); let cur = 0, opened = new Set();
+const vis = () => frames.filter(f => !f.hidden);
+const show = f => { const cap = f.querySelector('.cap'); $('#lbImg').src = f.dataset.full; $('#lbImg').alt = f.querySelector('img').alt; $('#lbCap').innerHTML = cap.innerHTML; cur = vis().indexOf(f); opened.add(f.dataset.i); if (opened.size >= 5) unlock('fame'); };
+frames.forEach(f => f.onclick = () => { show(f); lb.showModal(); });
+const move = k => { const v = vis(); show(v[(cur + k + v.length) % v.length]); };
+$('#lbPrev').onclick = () => move(-1); $('#lbNext').onclick = () => move(1); $('#lbClose').onclick = () => lb.close();
+lb.onclick = e => { if (e.target == lb) lb.close(); };
+lb.onkeydown = e => { if (e.key == 'ArrowRight') move(1); if (e.key == 'ArrowLeft') move(-1); };
+}
+
+/* ---------- travel: draggable photo pile ---------- */
+{
+const pile = $('#pile'); let z = 10;
+$$('.pol').forEach(p => {
+  p.onpointerdown = e => {
+    e.preventDefault(); p.setPointerCapture(e.pointerId); p.style.zIndex = ++z;
+    const pr = pile.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, ox = p.offsetLeft, oy = p.offsetTop;
+    p.onpointermove = m => { p.style.left = Math.max(-40, Math.min(pr.width - p.offsetWidth + 40, ox + m.clientX - sx)) + 'px'; p.style.top = Math.max(-20, Math.min(pr.height - p.offsetHeight + 20, oy + m.clientY - sy)) + 'px'; };
+    p.onpointerup = () => { p.onpointermove = null; };
+  };
+});
+$('#shuffle').onclick = () => $$('.pol').forEach(p => { p.style.left = Math.random() * 45 + '%'; p.style.top = Math.random() * 18 + '%'; p.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg'); p.style.zIndex = ++z; });
+}
 const NEXT = ['Istanbul, Türkiye', 'Tbilisi, Georgia', 'Hunza Valley, Pakistan', 'Kyoto, Japan', 'Cappadocia, Türkiye', 'Almaty, Kazakhstan', 'Edinburgh, Scotland', 'Bali, Indonesia', 'Skardu, Pakistan', 'Reykjavík, Iceland', 'Tashkent, Uzbekistan', 'Lisbon, Portugal'];
 $('#spin').onclick = () => {
   const out = $('#spinOut'); let n = 0; unlock('globe');
@@ -198,13 +300,16 @@ const JOKES = ['Why do C# devs wear glasses? Because they can\'t C sharp.', 'The
 const FORT = ['You will merge on the first try today.', 'A stored procedure you wrote years ago will finally make sense.', 'The bug is in the code you are sure is fine.', 'Ship small, ship often.', 'A client will say "quick change". It will not be quick.'];
 const C = {
   help: () => pr('commands:\n  about       who is this guy\n  skills      the stack\n  sayabidevs  the studio\n  services    what you can hire\n  products    the 2027 lineup\n  projects    past work\n  travel      where I have been\n  contact     reach me\n  resume      open the PDF\n  joke | fortune | coffee | whoami | date\n  matrix      toggle the rain\n  game        play Bug Squash\n  clear       wipe the screen\n…and a few hidden ones.', 'h'),
-  about: () => pr('Bilal Ahmer. Full-stack .NET engineer, Team Lead at Glidesk UK (10 engineers), founder of SayabiDevs. Karachi, Pakistan. Top 0.1% mentor on Topmate.'),
+  about: () => pr('Bilal Ahmer. Full-stack .NET engineer, Team Lead at Glidesk UK (10 engineers), founder of SayabiDevs. Karachi, Pakistan. Top 1% mentor on Topmate.'),
+  topmate: () => { pr('Top 1% mentor · 153 sessions · 5/5 from 49 ratings. Opening topmate.io/bilalahmer…', 'c'); window.open('https://topmate.io/bilalahmer', '_blank'); },
+  fame: () => { pr('47 certificates, stages and badges. Walking you to the wall…'); go('#fame'); },
+  fly: () => { pr('Fasten your seatbelt. ✈'); go('#journey'); setTimeout(() => $('#jauto').click(), 700); },
   skills: () => pr('C# · .NET · ASP.NET Core · Web Forms · WCF\nSQL Server · PostgreSQL · MongoDB\nReact · TypeScript · Next.js · Tailwind\nAzure · Azure DevOps · AWS Rekognition\nOptimizely (certified) · Sitecore\nClaude · ChatGPT · Gemini · Grok · agents'),
   sayabidevs: () => pr('SayabiDevs: a studio for AI agents, chatbots, CRM, workflow automation and SaaS. Three tracks: client services, small daily-use tools, and Pakistan-focused SaaS (SocietyOS, ServeOS, RentOS).'),
   services: () => pr('AI support agent ........ from $150\nAI chatbot + KB .......... from $150\nCRM automation ........... from $200\nWorkflow automation ...... from $150\nCustom CRM ............... from $400\n.NET modernisation ....... from $200\nSaaS development ......... scoped'),
   products: () => pr('2027: MeetingMind, InvoiceGen, PDFTalk, ReplyPilot, DevKit, SEOQuick, CVPilot, ContentPilot, WebBrief, FormFlow, GuideGen\nSaaS: SocietyOS → ServeOS → RentOS'),
   projects: () => pr('Glidesk workforce platform · ADGM + 5 subsites (Sitecore → Optimizely) · Nema Holding UAE · Harvest automation tools · Power Apps HR onboarding'),
-  travel: () => { pr('Karachi (home) · Baku · plus client and talk pins on the map. Jumping there…'); go('#travel'); },
+  travel: () => { pr('Karachi (home) · Baku · and a pile of photos. Jumping there…'); go('#travel'); },
   contact: () => pr(`email  ${EMAIL}\nphone  +92 308 1908353\ngithub github.com/BilalAhmerCS\nlinkedin linkedin.com/in/bilalahmer`),
   resume: () => { pr('opening resume…'); window.open('assets/Bilal_Ahmer_Resume.pdf', '_blank'); },
   joke: () => pr(JOKES[Math.floor(Math.random() * JOKES.length)]),
@@ -214,7 +319,7 @@ const C = {
   hire: () => { pr('excellent decision. taking you to the brief form…', 'c'); go('#contact'); },
   date: () => pr(new Date().toString()),
   ls: () => pr('about.md  sayabidevs/  projects/  travel/  secrets.txt  resume.pdf'),
-  'cat secrets.txt': () => pr('There are 10 secrets. Hints: palettes, sudo, bugs, bots, closers, flows, globes, and ↑↑↓↓←→←→BA.'),
+  'cat secrets.txt': () => pr('There are 12 secrets. Hints: palettes, sudo, bugs, bots, closers, flows, globes, and ↑↑↓↓←→←→BA.'),
   matrix: () => toggleMatrix(),
   game: () => { go('#play'); $('#gstart').focus(); pr('Bug Squash is ready. Hit Start.'); },
   dotnet: () => pr('dotnet --version\n9.0.100  (and a soft spot for Web Forms)'),
@@ -291,7 +396,7 @@ const go = h => { $(h)?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 const ACTIONS = [
   ['Go to About', 'section', () => go('#about')], ['Go to SayabiDevs services', 'section', () => go('#sayabidevs')], ['Try the live demos', 'section', () => go('#demos')],
   ['See the 2027 product roadmap', 'section', () => go('#road')], ['Go to Projects and stack', 'section', () => go('#work')], ['Go to Recognition', 'section', () => go('#achievements')],
-  ['Go to Travel map', 'section', () => go('#travel')], ['Open the terminal', 'play', () => { go('#play'); setTimeout(() => tin.focus({ preventScroll: true }), 500); }], ['Play Bug Squash', 'play', () => { go('#play'); $('#gstart').click(); }],
+  ['Fly the journey on autopilot', 'play', () => { go('#journey'); setTimeout(() => $('#jauto').click(), 700); }], ['Open the Hall of Fame', 'section', () => go('#fame')], ['Book a Topmate session', 'link', () => window.open('https://topmate.io/bilalahmer', '_blank')], ['Go to Travel photos', 'section', () => go('#travel')], ['Open the terminal', 'play', () => { go('#play'); setTimeout(() => tin.focus({ preventScroll: true }), 500); }], ['Play Bug Squash', 'play', () => { go('#play'); $('#gstart').click(); }],
   ['Toggle matrix rain', 'fun', () => toggleMatrix()], ['Throw confetti', 'fun', () => confetti()], ['Show my secrets', 'fun', () => $('#achD').showModal()],
   ['Copy email address', 'contact', () => copyMail()], ['Start a project', 'contact', () => go('#contact')], ['Open resume PDF', 'contact', () => window.open('assets/Bilal_Ahmer_Resume.pdf', '_blank')],
   ['Open LinkedIn', 'link', () => window.open('https://www.linkedin.com/in/bilalahmer/', '_blank')], ['Open GitHub', 'link', () => window.open('https://github.com/BilalAhmerCS', '_blank')],
